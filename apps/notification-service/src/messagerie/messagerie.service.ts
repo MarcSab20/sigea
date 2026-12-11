@@ -20,8 +20,8 @@
 // pour que le retard soit visible plutôt que subi.
 
 import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { StatutMessage } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { StatutMessage } from '@pegase/shared-types';
 import { OPERATEUR_SMS, OperateurSms, EchecEnvoi } from './operateur.port';
 
 /** Nombre maximal de tentatives avant abandon définitif. */

@@ -17,7 +17,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@sigea/shared-types": ["../../libs/shared-types/src/index.ts"]
+      "@pegase/shared-types": ["../../libs/shared-types/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

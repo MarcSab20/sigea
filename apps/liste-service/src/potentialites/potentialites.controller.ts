@@ -5,9 +5,9 @@ import {
   UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
 import { Response } from 'express';
-import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { JwtPayload, RoleUtilisateur, ROLES_SAISIE } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { JwtPayload, RoleUtilisateur, ROLES_SAISIE } from '@pegase/shared-types';
 import { PotentialitesService } from './potentialites.service';
 import { PiecesService } from './pieces.service';
 import {

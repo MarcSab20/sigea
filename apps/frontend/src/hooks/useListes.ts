@@ -12,7 +12,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { AxiosError } from 'axios';
-import type { EtapeListe, NatureLigne, Priorite } from '@sigea/shared-types';
+import type { EtapeListe, NatureLigne, Priorite } from '@pegase/shared-types';
 import {
   listeService, circuitService, messagerieService,
 } from '@/services/liste.service';

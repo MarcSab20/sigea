@@ -5,12 +5,12 @@
 
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import * as amqp from 'amqplib';
-import { SIGEA_EXCHANGE } from './event-routing';
+import { PEGASE_EXCHANGE } from './event-routing';
 
 @Injectable()
 export class EventPublisher implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(EventPublisher.name);
-  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://sigea:sigea@localhost:5672';
+  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://pegase:pegase@localhost:5672';
 
   // Depuis @types/amqplib 0.10.x, connect() renvoie un ChannelModel et NON
   // un Connection : c'est ChannelModel qui porte createChannel() et close().
@@ -51,9 +51,9 @@ export class EventPublisher implements OnModuleInit, OnModuleDestroy {
       });
 
       const channel = await connection.createChannel();
-      await channel.assertExchange(SIGEA_EXCHANGE, 'topic', { durable: true });
+      await channel.assertExchange(PEGASE_EXCHANGE, 'topic', { durable: true });
       this.channel = channel;
-      this.logger.log(`Publisher connecté à RabbitMQ (exchange "${SIGEA_EXCHANGE}")`);
+      this.logger.log(`Publisher connecté à RabbitMQ (exchange "${PEGASE_EXCHANGE}")`);
     } catch (e) {
       this.logger.warn(
         `RabbitMQ indisponible (${(e as Error).message}) — publication désactivée, reconnexion programmée`,
@@ -80,7 +80,7 @@ export class EventPublisher implements OnModuleInit, OnModuleDestroy {
         return;
       }
       const body = Buffer.from(JSON.stringify(payload));
-      const ok = this.channel.publish(SIGEA_EXCHANGE, routingKey, body, {
+      const ok = this.channel.publish(PEGASE_EXCHANGE, routingKey, body, {
         persistent: true,
         contentType: 'application/json',
         timestamp: Date.now(),

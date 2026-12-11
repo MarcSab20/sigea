@@ -10,9 +10,9 @@ import {
   Injectable, Logger, NotFoundException, ForbiddenException,
   OnModuleInit, InternalServerErrorException,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { CemaaCryptoService } from '@sigea/shared-crypto';
-import { EncryptedPayload } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { CemaaCryptoService } from '@pegase/shared-crypto';
+import { EncryptedPayload } from '@pegase/shared-types';
 import * as crypto from 'crypto';
 
 /**

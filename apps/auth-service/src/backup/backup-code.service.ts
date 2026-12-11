@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
 

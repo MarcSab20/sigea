@@ -1,6 +1,6 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { RoleUtilisateur, JwtPayload, rolesEffectifs } from '@sigea/shared-types';
+import { RoleUtilisateur, JwtPayload, rolesEffectifs } from '@pegase/shared-types';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 
 

@@ -5,9 +5,9 @@ import {
   HttpCode, HttpStatus,
 } from '@nestjs/common';
 import { IsString, IsUUID, MinLength, MaxLength } from 'class-validator';
-import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { JwtPayload, RoleUtilisateur } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { JwtPayload, RoleUtilisateur } from '@pegase/shared-types';
 import { DelegationService } from './delegation.service';
 
 class DeleguerDto {

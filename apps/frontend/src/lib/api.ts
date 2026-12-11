@@ -13,10 +13,16 @@ export const api = axios.create({
 });
 
 function deviceFingerprint(): string {
-  let id = localStorage.getItem('sigea-device-id');
-  if (!id) {
+  // Transition SIGEA → PÉGASE : l'empreinte du poste conditionne la
+  // reconnaissance d'appareil (MFA). On reprend l'ancienne plutôt que d'en
+  // générer une nouvelle, qui ferait redemander le second facteur partout.
+  let id = localStorage.getItem('pegase-device-id') ?? localStorage.getItem('sigea-device-id');
+  if (id) {
+    localStorage.setItem('pegase-device-id', id);
+    localStorage.removeItem('sigea-device-id');
+  } else {
     id = (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now());
-    localStorage.setItem('sigea-device-id', id);
+    localStorage.setItem('pegase-device-id', id);
   }
   return id;
 }

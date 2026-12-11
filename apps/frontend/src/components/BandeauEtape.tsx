@@ -23,7 +23,7 @@ import React from 'react';
 import { Eye, Hourglass, PenLine, CheckCircle2, Undo2 } from 'lucide-react';
 import {
   EtapeListe, StatutListe, LIBELLE_ETAPE_LISTE, rangEtapeListe,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import type { BlocVisa } from '@/services/liste.service';
 
 interface Props {

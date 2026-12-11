@@ -1,5 +1,5 @@
-# SIGEA — Pipeline CI/CD GitLab
-# FAC/DSIC/SIGEA-ARCH/2025
+# PÉGASE — Pipeline CI/CD GitLab
+# FAC/DSIC/PEGASE-ARCH/2025
 
 image: node:20-alpine
 
@@ -40,10 +40,10 @@ test:
     - postgres:16-alpine
     - redis:7-alpine
   variables:
-    POSTGRES_DB: sigea_test
-    POSTGRES_USER: sigea_app
+    POSTGRES_DB: pegase_test
+    POSTGRES_USER: pegase_app
     POSTGRES_PASSWORD: test_password_ci
-    DATABASE_URL: postgresql://sigea_app:test_password_ci@postgres/sigea_test
+    DATABASE_URL: postgresql://pegase_app:test_password_ci@postgres/pegase_test
     REDIS_URL: redis://redis:6379
   script:
     - npx nx affected --target=test --base=origin/main --parallel=3 --coverage

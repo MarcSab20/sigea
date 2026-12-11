@@ -91,19 +91,27 @@ export function useRevelation<T extends HTMLElement = HTMLDivElement>(
 
 /* ─────────────────────────────────────────────────────────────────────────
    Progression du défilement à travers un conteneur haut
-   Renvoie 0 quand le haut du conteneur atteint le haut de la fenêtre, 1 quand
-   son bas y arrive. Sert au rack de strips en position collante.
+   0 quand le haut du conteneur atteint le haut de la fenêtre, 1 quand son bas
+   y arrive. Sert au rack de strips en position collante.
+
+   La progression CONTINUE n'entre jamais dans l'état React : elle est écrite
+   directement dans la variable CSS `--p` de l'élément `barre`. Seul l'indice
+   d'ÉTAPE est un état — il ne change que nbEtapes fois sur toute la course.
+   La version précédente stockait la progression brute, et re-rendait donc la
+   section entière à chaque frame de défilement.
    ───────────────────────────────────────────────────────────────────────── */
 
 export function useProgressionDefilement<T extends HTMLElement = HTMLDivElement>(
   actif = true,
-): { ref: React.RefObject<T>; progression: number } {
+  nbEtapes = 1,
+): { ref: React.RefObject<T>; barre: React.RefObject<HTMLDivElement>; etape: number } {
   const ref = useRef<T>(null);
-  const [progression, setProgression] = useState(0);
+  const barre = useRef<HTMLDivElement>(null);
+  const [etape, setEtape] = useState(0);
   const frame = useRef(0);
 
   useEffect(() => {
-    if (!actif) { setProgression(0); return; }
+    if (!actif) { setEtape(0); return; }
 
     const mesurer = (): void => {
       frame.current = 0;
@@ -111,8 +119,10 @@ export function useProgressionDefilement<T extends HTMLElement = HTMLDivElement>
       if (!el) return;
       const r = el.getBoundingClientRect();
       const course = r.height - window.innerHeight;
-      const p = course > 0 ? -r.top / course : 0;
-      setProgression(Math.min(1, Math.max(0, p)));
+      const p = Math.min(1, Math.max(0, course > 0 ? -r.top / course : 0));
+      barre.current?.style.setProperty('--p', p.toFixed(4));
+      // setState à valeur identique : React abandonne le rendu.
+      setEtape(Math.min(nbEtapes - 1, Math.floor(p * nbEtapes)));
     };
 
     const planifier = (): void => {
@@ -129,9 +139,9 @@ export function useProgressionDefilement<T extends HTMLElement = HTMLDivElement>
       window.removeEventListener('resize', planifier);
       if (frame.current) cancelAnimationFrame(frame.current);
     };
-  }, [actif]);
+  }, [actif, nbEtapes]);
 
-  return { ref, progression };
+  return { ref, barre, etape };
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -201,14 +211,20 @@ export function useFrappe(texte: string, actif: boolean, cadence = 14): string {
     if (!actif) { setRendu(''); return; }
     if (reduit) { setRendu(texte); return; }
 
-    let i = 0;
-    const id = window.setInterval(() => {
-      i += 2;
-      setRendu(texte.slice(0, i));
-      if (i >= texte.length) window.clearInterval(id);
-    }, cadence);
+    // Cadencé par requestAnimationFrame plutôt que setInterval : la frappe
+    // suit le rafraîchissement de l'écran, s'arrête d'elle-même onglet masqué,
+    // et n'empile pas de rendus si le fil principal est chargé.
+    let frame = 0;
+    let debut = 0;
+    const pas = (t: number): void => {
+      if (!debut) debut = t;
+      const n = Math.min(texte.length, Math.floor(((t - debut) / cadence) * 2));
+      setRendu(texte.slice(0, n));
+      if (n < texte.length) frame = requestAnimationFrame(pas);
+    };
+    frame = requestAnimationFrame(pas);
 
-    return () => window.clearInterval(id);
+    return () => cancelAnimationFrame(frame);
   }, [texte, actif, cadence, reduit]);
 
   return rendu;

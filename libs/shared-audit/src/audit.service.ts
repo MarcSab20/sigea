@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { AuditEntry } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { AuditEntry } from '@pegase/shared-types';
 import * as crypto from 'crypto';
 
 /**

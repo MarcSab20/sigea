@@ -17,7 +17,7 @@
 // dépend d'un état serveur que le client ne peut pas connaître.
 
 import { api } from '@/lib/api';
-import type { Priorite } from '@sigea/shared-types';
+import type { Priorite } from '@pegase/shared-types';
 
 export interface PassagerManifeste {
   id: string;

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import * as crypto from 'crypto';
 
 const INACTIVITE_JOURS = 30;

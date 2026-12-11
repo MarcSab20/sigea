@@ -23,12 +23,12 @@
 import {
   Injectable, BadRequestException, NotFoundException, ConflictException, Logger,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   StatutVol, StatutListe, EtapeListe, Rmia, JwtPayload,
-} from '@sigea/shared-types';
-import { EventPublisher } from '@sigea/shared-messaging';
-import { VOL_EVENTS, LISTE_EVENTS } from '@sigea/shared-events';
+} from '@pegase/shared-types';
+import { EventPublisher } from '@pegase/shared-messaging';
+import { VOL_EVENTS, LISTE_EVENTS } from '@pegase/shared-events';
 import { AllocationQuotaDto, AjustementQuotaDto } from '../vols/dto/allocation-quota.dto';
 
 @Injectable()

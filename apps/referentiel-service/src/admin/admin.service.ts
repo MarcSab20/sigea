@@ -2,8 +2,8 @@
 import {
   Injectable, BadRequestException, ConflictException, NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { RoleUtilisateur, ROLES_AVEC_ESCADRON, rmiaDeRegionStrict } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { RoleUtilisateur, ROLES_AVEC_ESCADRON, rmiaDeRegionStrict } from '@pegase/shared-types';
 import * as bcrypt from 'bcryptjs';
 import { CreateUtilisateurDto } from './dto/create-utilisateur.dto';
 import { UpdateUtilisateurDto } from './dto/update-utilisateur.dto';

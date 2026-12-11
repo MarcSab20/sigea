@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { PrismaService } from '@sigea/shared-database';
-import { CemaaCryptoService } from '@sigea/shared-crypto';
-import { EncryptedPayload } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { CemaaCryptoService } from '@pegase/shared-crypto';
+import { EncryptedPayload } from '@pegase/shared-types';
 import * as crypto from 'crypto';
 import * as QRCode from 'qrcode';
 
@@ -67,7 +67,7 @@ export class OtpService {
     private readonly config: ConfigService,
     private readonly crypto: CemaaCryptoService,
   ) {
-    this.appName = config.get<string>('APP_NAME') ?? 'SIGEA-FAC';
+    this.appName = config.get<string>('APP_NAME') ?? 'PEGASE-FAC';
   }
 
   private key(): Buffer {

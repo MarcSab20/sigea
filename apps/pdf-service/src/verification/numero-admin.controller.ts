@@ -12,8 +12,8 @@
 import { Controller, Get, Param, Query, UseGuards, ParseUUIDPipe } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
-import { RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { RoleUtilisateur, JwtPayload } from '@sigea/shared-types';
+import { RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { RoleUtilisateur, JwtPayload } from '@pegase/shared-types';
 import { NumeroControleService } from './numero-controle.service';
 
 @ApiTags('Numéros de contrôle (administration)')

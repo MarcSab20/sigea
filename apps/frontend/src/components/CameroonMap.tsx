@@ -359,6 +359,19 @@ export default function CameroonMap({
   const [monte, setMonte] = useState(false);
 
   const svg = useRef<SVGSVGElement>(null);
+  const racine = useRef<HTMLDivElement>(null);
+
+  // Boucles figées hors du champ (flux en pointillé, ondes, fraîcheur).
+  useEffect(() => {
+    const el = racine.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.removeAttribute('data-hors');
+      else el.setAttribute('data-hors', '1');
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   // Lever de rideau : une frame de délai garantit que les transitions partent
   // bien de leur état initial.
@@ -479,7 +492,7 @@ export default function CameroonMap({
   const enDirect = Boolean(sourcePositions) && positionsReelles.length > 0;
 
   return (
-    <div className={`cm-root ${monte ? 'is-in' : ''}`} style={{ width: '100%' }}>
+    <div ref={racine} className={`cm-root ${monte ? 'is-in' : ''}`} style={{ width: '100%' }}>
 
       {/* ═══ Entête ═══ */}
       <div style={{
@@ -515,12 +528,12 @@ export default function CameroonMap({
           >
             <defs>
               <linearGradient id="cmTerre" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="rgba(45,106,79,.13)" />
-                <stop offset="100%" stopColor="rgba(45,106,79,.04)" />
+                <stop offset="0%"   stopColor="rgba(30,39,97,.13)" />
+                <stop offset="100%" stopColor="rgba(30,39,97,.04)" />
               </linearGradient>
               <linearGradient id="cmTerreOn" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="rgba(45,106,79,.34)" />
-                <stop offset="100%" stopColor="rgba(45,106,79,.16)" />
+                <stop offset="0%"   stopColor="rgba(30,39,97,.34)" />
+                <stop offset="100%" stopColor="rgba(30,39,97,.16)" />
               </linearGradient>
 
               {/* Hachures des glyphes simulés : la distinction se fait à l'œil,
@@ -542,7 +555,7 @@ export default function CameroonMap({
                   <path
                     key={r.id} d={r.d} className="cm-region" data-on={allumee ? '1' : '0'}
                     fill={allumee ? 'url(#cmTerreOn)' : 'url(#cmTerre)'}
-                    stroke={allumee ? T.green : 'rgba(45,106,79,.28)'}
+                    stroke={allumee ? T.green : 'rgba(30,39,97,.28)'}
                     strokeWidth={1.2} strokeLinejoin="round"
                     style={{ '--cm-d': `${i * 55}ms` } as React.CSSProperties}
                   ><title>{r.nom}</title></path>
@@ -628,7 +641,7 @@ export default function CameroonMap({
                     <text x={p.x + 22} y={p.y + 3} className="cm-base__txt"
                           fontFamily={T.mono} fontSize={22}
                           fontWeight={active ? 700 : 400}
-                          fill={active ? T.green : T.textSub}>{b.code}</text>
+                          fill={active ? T.navy : T.textSub}>{b.code}</text>
 
                     {/* Compteur de liaisons : l'information la plus utile en un
                         coup d'œil sur un écran de veille. */}

@@ -4,9 +4,9 @@ import {
   Controller, Get, Post, Body, Param, UseGuards, ParseUUIDPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
 import { IsEnum, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
-import { JwtAuthGuard, PerimetreGuard, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { JwtPayload, EtapeListe } from '@sigea/shared-types';
+import { JwtAuthGuard, PerimetreGuard, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { JwtPayload, EtapeListe } from '@pegase/shared-types';
 import { ListeStateMachine, AvancementListe } from './liste-state-machine';
 
 class ViserRequeteDto {
@@ -29,7 +29,7 @@ class RejeterRequeteDto {
 
 /**
  * Le rôle n'est JAMAIS lu dans le corps de la requête : il vient exclusivement
- * du jeton. Une version antérieure de SIGEA acceptait un champ `role` fourni
+ * du jeton. Une version antérieure de PÉGASE acceptait un champ `role` fourni
  * par le client — n'importe qui pouvait signer à la place du commandant de base.
  */
 @Controller('listes')

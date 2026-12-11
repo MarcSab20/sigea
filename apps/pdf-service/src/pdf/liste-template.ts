@@ -22,7 +22,7 @@
 import {
   EtapeListe, MentionVisa, Priorite,
   ETAPE_LISTE_SEQUENCE, LIBELLE_ETAPE_LISTE, LIBELLE_MENTION, LIBELLE_RMIA,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import {
   esc, fmtDate, fmtDateCourte, STYLE_COMMUN, cartoucheAuthenticite,
   MENTION_INTERIM, VisaData, ManifesteRenderData,
@@ -248,7 +248,7 @@ ${STYLE_COMMUN}
       <div class="rep">RÉPUBLIQUE DU CAMEROUN — FORCES ARMÉES CAMEROUNAISES</div>
       <h1>Liste hiérarchisée d'embarquement</h1>
       <div class="sub">${esc(LIBELLE_RMIA[data.rmia as keyof typeof LIBELLE_RMIA] ?? data.rmia)}
-        — Système Intégré de Gestion des Escales Aériennes</div>
+        — Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales</div>
     </header>
 
     <div class="meta">
@@ -277,7 +277,7 @@ ${STYLE_COMMUN}
     ${cartoucheAuthenticite(data.authenticite)}
 
     <footer>
-      <span>SIGEA — Liste hiérarchisée, version ${esc(data.version)}</span>
+      <span>PÉGASE — Liste hiérarchisée, version ${esc(data.version)}</span>
       <span>Généré le ${esc(fmtDate(new Date()))}</span>
     </footer>
 

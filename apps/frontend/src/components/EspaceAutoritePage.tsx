@@ -244,7 +244,7 @@ export default function EspaceAutoritePage({
             color: '#fff', fontSize: 20, fontWeight: 700,
           }}>{sigle}</div>
           <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, color: T.text, fontFamily: T.display }}>
+            <h1 style={{ fontSize: 21, fontWeight: 700, color: T.navy, fontFamily: T.display }}>
               {titre}
             </h1>
             <p style={{ fontSize: 12, color: T.textDim }}>{sousTitre}</p>

@@ -20,13 +20,21 @@ const queryClient = new QueryClient({
   },
 });
 
+// Onglet masqué : globals.css fige toutes les boucles d'animation (radar,
+// flux de la carte, pulsations). Le navigateur ralentit déjà les frames d'un
+// onglet en arrière-plan, mais pas toujours les animations CSS composées.
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('pg-masque', document.hidden);
+});
+
 function demarrer(): void {
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <App />
-          <Toaster richColors position="top-right" />
+          <Toaster richColors position="top-right" closeButton
+            toastOptions={{ style: { fontFamily: 'Verdana, Arial, sans-serif', fontStyle: 'italic', fontSize: 13 } }} />
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>,

@@ -17,13 +17,13 @@
 
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   NiveauConfidentialite, RoleUtilisateur, JwtPayload, Rmia,
   EtapeListe, MentionVisa, Priorite, OrigineEnregistrement,
   Perimetre, perimetreEffectif, rolesEffectifs, rmiasCouvertes,
   ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import { ManifesteRenderData } from './manifeste-template';
 import { AuthenticiteService } from '../verification/authenticite.service';
 

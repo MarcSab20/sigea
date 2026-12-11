@@ -1,5 +1,5 @@
 -- ============================================================================
--- SIGEA — Row-Level Security PostgreSQL
+-- PÉGASE — Row-Level Security PostgreSQL
 --
 -- À exécuter APRÈS `prisma migrate deploy`, et seulement après avoir lu
 -- l'avertissement ci-dessous.
@@ -26,7 +26,7 @@
 -- bloque TOUTES les lectures : current_setting renvoie la chaîne vide, et plus
 -- aucune ligne ne satisfait la politique.
 --
--- Le cloisonnement effectif de SIGEA est aujourd'hui APPLICATIF (PerimetreGuard
+-- Le cloisonnement effectif de PÉGASE est aujourd'hui APPLICATIF (PerimetreGuard
 -- et clauses `where` dans les services). RLS en est un second rempart, destiné
 -- à couvrir une requête applicative mal écrite. Ne l'activez qu'en recette
 -- d'abord, et vérifiez qu'aucun écran ne se vide.
@@ -36,24 +36,24 @@
 
 -- Fonctions d'aide : un seul endroit à corriger si la convention change.
 
-CREATE OR REPLACE FUNCTION sigea_base_courante() RETURNS text AS $$
+CREATE OR REPLACE FUNCTION pegase_base_courante() RETURNS text AS $$
   SELECT COALESCE(current_setting('app.current_base_id', true), '');
 $$ LANGUAGE sql STABLE;
 
-CREATE OR REPLACE FUNCTION sigea_rmia_courante() RETURNS text AS $$
+CREATE OR REPLACE FUNCTION pegase_rmia_courante() RETURNS text AS $$
   SELECT COALESCE(current_setting('app.current_rmia', true), '');
 $$ LANGUAGE sql STABLE;
 
-CREATE OR REPLACE FUNCTION sigea_role_courant() RETURNS text AS $$
+CREATE OR REPLACE FUNCTION pegase_role_courant() RETURNS text AS $$
   SELECT COALESCE(current_setting('app.current_role', true), '');
 $$ LANGUAGE sql STABLE;
 
 -- Rôles au périmètre national : ils lisent tout.
 -- Cette liste DOIT rester identique à ROLES_PERIMETRE_NATIONAL
--- (@sigea/shared-types). Une divergence produirait un écran vide pour un
+-- (@pegase/shared-types). Une divergence produirait un écran vide pour un
 -- officier pourtant habilité — défaut long à diagnostiquer.
-CREATE OR REPLACE FUNCTION sigea_perimetre_national() RETURNS boolean AS $$
-  SELECT sigea_role_courant() IN ('scops', 'cemaa', 'mage', 'admin');
+CREATE OR REPLACE FUNCTION pegase_perimetre_national() RETURNS boolean AS $$
+  SELECT pegase_role_courant() IN ('scops', 'cemaa', 'mage', 'admin');
 $$ LANGUAGE sql STABLE;
 
 -- ============================================================================
@@ -64,34 +64,34 @@ $$ LANGUAGE sql STABLE;
 
 ALTER TABLE "ListeEmbarquement" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ListeEmbarquement" FORCE ROW LEVEL SECURITY;
-ALTER DATABASE sigea SET app.current_user_id = '';
-ALTER DATABASE sigea SET app.current_rmia    = '';
+ALTER DATABASE pegase SET app.current_user_id = '';
+ALTER DATABASE pegase SET app.current_rmia    = '';
 DROP POLICY IF EXISTS liste_lecture ON "ListeEmbarquement";
 CREATE POLICY liste_lecture ON "ListeEmbarquement"
   FOR SELECT
   USING (
-    sigea_perimetre_national()
-    OR rmia::text = sigea_rmia_courante()
+    pegase_perimetre_national()
+    OR rmia::text = pegase_rmia_courante()
     -- Le commandant de base de décollage et ses délégataires, ainsi que le
     -- commandant de bord, accèdent par la base du point d'embarquement.
     OR EXISTS (
       SELECT 1 FROM "etape_itineraire" e
       WHERE e.id = "ListeEmbarquement".etape_id
-        AND e.base_id = sigea_base_courante()
+        AND e.base_id = pegase_base_courante()
     )
   );
 
 DROP POLICY IF EXISTS liste_ecriture ON "ListeEmbarquement";
 CREATE POLICY liste_ecriture ON "ListeEmbarquement"
   FOR UPDATE
-  USING (sigea_perimetre_national() OR rmia::text = sigea_rmia_courante()
+  USING (pegase_perimetre_national() OR rmia::text = pegase_rmia_courante()
          OR EXISTS (SELECT 1 FROM "etape_itineraire" e
                     WHERE e.id = "ListeEmbarquement".etape_id
-                      AND e.base_id = sigea_base_courante()))
-  WITH CHECK (sigea_perimetre_national() OR rmia::text = sigea_rmia_courante()
+                      AND e.base_id = pegase_base_courante()))
+  WITH CHECK (pegase_perimetre_national() OR rmia::text = pegase_rmia_courante()
          OR EXISTS (SELECT 1 FROM "etape_itineraire" e
                     WHERE e.id = "ListeEmbarquement".etape_id
-                      AND e.base_id = sigea_base_courante()));
+                      AND e.base_id = pegase_base_courante()));
 
 -- Lignes de liste : elles héritent du cloisonnement de leur liste.
 -- Pas de colonne rmia dupliquée ici : deux sources de vérité finiraient par
@@ -104,13 +104,13 @@ ALTER TABLE "LigneListe" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS ligne_isolation ON "LigneListe";
 CREATE POLICY ligne_isolation ON "LigneListe"
   USING (
-    sigea_perimetre_national()
+    pegase_perimetre_national()
     OR EXISTS (
       SELECT 1 FROM "ListeEmbarquement" l
       WHERE l.id = "LigneListe".liste_id
-        AND (l.rmia::text = sigea_rmia_courante()
+        AND (l.rmia::text = pegase_rmia_courante()
              OR EXISTS (SELECT 1 FROM "etape_itineraire" e
-                        WHERE e.id = l.etape_id AND e.base_id = sigea_base_courante()))
+                        WHERE e.id = l.etape_id AND e.base_id = pegase_base_courante()))
     )
   );
 
@@ -120,13 +120,13 @@ ALTER TABLE "FretListe" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS fret_isolation ON "FretListe";
 CREATE POLICY fret_isolation ON "FretListe"
   USING (
-    sigea_perimetre_national()
+    pegase_perimetre_national()
     OR EXISTS (
       SELECT 1 FROM "ListeEmbarquement" l
       WHERE l.id = "FretListe".liste_id
-        AND (l.rmia::text = sigea_rmia_courante()
+        AND (l.rmia::text = pegase_rmia_courante()
              OR EXISTS (SELECT 1 FROM "etape_itineraire" e
-                        WHERE e.id = l.etape_id AND e.base_id = sigea_base_courante()))
+                        WHERE e.id = l.etape_id AND e.base_id = pegase_base_courante()))
     )
   );
 
@@ -141,7 +141,7 @@ ALTER TABLE "Potentialite" FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS potentialite_isolation ON "Potentialite";
 CREATE POLICY potentialite_isolation ON "Potentialite"
-  USING (sigea_perimetre_national() OR rmia::text = sigea_rmia_courante());
+  USING (pegase_perimetre_national() OR rmia::text = pegase_rmia_courante());
 
 -- ============================================================================
 -- Manifestes et contenu — cloisonnement par BASE
@@ -154,18 +154,18 @@ DROP POLICY IF EXISTS manifeste_lecture ON "Manifeste";
 CREATE POLICY manifeste_lecture ON "Manifeste"
   FOR SELECT
   USING (
-    sigea_perimetre_national()
-    OR base_id = sigea_base_courante()
+    pegase_perimetre_national()
+    OR base_id = pegase_base_courante()
     OR EXISTS (SELECT 1 FROM "ListeEmbarquement" l
                WHERE l.id = "Manifeste".liste_id
-                 AND l.rmia::text = sigea_rmia_courante())
+                 AND l.rmia::text = pegase_rmia_courante())
   );
 
 DROP POLICY IF EXISTS manifeste_ecriture ON "Manifeste";
 CREATE POLICY manifeste_ecriture ON "Manifeste"
   FOR UPDATE
-  USING (sigea_perimetre_national() OR base_id = sigea_base_courante())
-  WITH CHECK (sigea_perimetre_national() OR base_id = sigea_base_courante());
+  USING (pegase_perimetre_national() OR base_id = pegase_base_courante())
+  WITH CHECK (pegase_perimetre_national() OR base_id = pegase_base_courante());
 
 DROP POLICY IF EXISTS manifeste_insertion ON "Manifeste";
 CREATE POLICY manifeste_insertion ON "Manifeste"
@@ -173,21 +173,21 @@ CREATE POLICY manifeste_insertion ON "Manifeste"
   -- WITH CHECK, et non USING : une politique d'insertion contrôle ce qui est
   -- écrit, pas ce qui est lu. L'ancienne version utilisait USING et était
   -- rejetée par PostgreSQL.
-  WITH CHECK (sigea_perimetre_national() OR base_id = sigea_base_courante());
+  WITH CHECK (pegase_perimetre_national() OR base_id = pegase_base_courante());
 
 ALTER TABLE "Passager" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Passager" FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS passager_isolation ON "Passager";
 CREATE POLICY passager_isolation ON "Passager"
-  USING (sigea_perimetre_national() OR base_id = sigea_base_courante());
+  USING (pegase_perimetre_national() OR base_id = pegase_base_courante());
 
 ALTER TABLE "Materiel" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Materiel" FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS materiel_isolation ON "Materiel";
 CREATE POLICY materiel_isolation ON "Materiel"
-  USING (sigea_perimetre_national() OR base_id = sigea_base_courante());
+  USING (pegase_perimetre_national() OR base_id = pegase_base_courante());
 
 -- ============================================================================
 -- Journalisation des tentatives hors périmètre
@@ -199,17 +199,17 @@ BEGIN
   -- Contexte absent : on ne journalise PAS. Un seed, une migration ou un
   -- travail de maintenance tournent sans contexte, et inonder la table d'audit
   -- de faux positifs la rendrait inexploitable le jour où elle sert.
-  IF sigea_base_courante() = '' THEN
+  IF pegase_base_courante() = '' THEN
     RETURN NEW;
   END IF;
 
-  IF NEW.base_id <> sigea_base_courante() AND NOT sigea_perimetre_national() THEN
+  IF NEW.base_id <> pegase_base_courante() AND NOT pegase_perimetre_national() THEN
     INSERT INTO "AuditLog" (id, user_id, base_id, role, action, resource, content_hash, timestamp)
     VALUES (
       gen_random_uuid()::text,
       COALESCE(current_setting('app.current_user_id', true), 'inconnu'),
-      sigea_base_courante(),
-      sigea_role_courant(),
+      pegase_base_courante(),
+      pegase_role_courant(),
       'TENTATIVE_HORS_PERIMETRE',
       TG_TABLE_NAME,
       encode(sha256(row_to_json(NEW)::text::bytea), 'hex'),

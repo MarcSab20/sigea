@@ -12,7 +12,7 @@
 // n'est exposée.
 
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import { ContenuManifeste, canoniser, empreinte, VERSION_FORMAT } from './empreinte';
 
 /**

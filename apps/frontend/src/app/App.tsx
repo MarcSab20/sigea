@@ -16,7 +16,7 @@
 // comptant sur l'autre.
 
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/stores/auth.store';
 import LandingPage from './landing/LandingPage';
 import LoginPage from './auth/LoginPage';
@@ -35,72 +35,76 @@ import Layout from '@/components/Layout';
 import ProfilePage from './profile/ProfilePage';
 import PotentialitesPage from './potentialites/PotentialitesPage';
 
-function PrivateRoute({ children }: { children: React.ReactNode }): React.ReactElement {
+/**
+ * Coque des écrans authentifiés — route de mise en page, montée une seule
+ * fois pour toute la session (voir Layout.tsx).
+ *
+ * Racine à double visage : sans session, « / » est la vitrine publique ; tout
+ * autre chemin renvoie à la connexion.
+ */
+function Coque(): React.ReactElement {
   const { user } = useAuthStore();
-  return user ? <Layout>{children}</Layout> : <Navigate to="/login" replace />;
+  const { pathname } = useLocation();
+  if (!user) return pathname === '/' ? <LandingPage /> : <Navigate to="/login" replace />;
+  return <Layout />;
 }
 
-function RoleRoute(
+/** Garde d'écran par rôle. N'autorise rien : masque seulement (voir en-tête). */
+function Role(
   { roles, children }: { roles: string[]; children: React.ReactNode },
 ): React.ReactElement {
   const { user } = useAuthStore();
-  if (!user) return <Navigate to="/login" replace />;
-  if (!roles.includes(user.role)) return <Navigate to="/" replace />;
-  return <Layout>{children}</Layout>;
-}
-
-/** Racine à double visage : vitrine publique si non connecté, tableau de bord sinon. */
-function Racine(): React.ReactElement {
-  const { user } = useAuthStore();
-  return user ? <Layout><DashboardPage /></Layout> : <LandingPage />;
+  if (!user || !roles.includes(user.role)) return <Navigate to="/" replace />;
+  return <>{children}</>;
 }
 
 export default function App(): React.ReactElement {
   return (
     <Routes>
       {/* ── Public ── */}
-      <Route path="/"        element={<Racine />} />
       <Route path="/accueil" element={<LandingPage />} />
       <Route path="/login"   element={<LoginPage />} />
 
-      {/* ── Planification et diffusion ── */}
-      <Route path="/vols/*" element={<PrivateRoute><VolsPage /></PrivateRoute>} />
-      <Route path="/scops"  element={
-        <RoleRoute roles={['scops', 'admin']}><ScopsPage /></RoleRoute>
-      } />
+      <Route element={<Coque />}>
+        <Route index element={<DashboardPage />} />
 
-      {/*
-        Listes : ouvert à tous les rôles du circuit. Le serveur ne renvoie que
-        les listes du périmètre de l'appelant — un écran vide est la réponse
-        correcte pour quelqu'un qui n'a rien à traiter, et il vaut mieux qu'une
-        redirection silencieuse qu'on prend pour une panne.
-      */}
-      <Route path="/listes"     element={<PrivateRoute><ListesPage /></PrivateRoute>} />
-      <Route path="/listes/:id" element={<PrivateRoute><ListeDetailPage /></PrivateRoute>} />
-      <Route path="/potentialites" element={
-      <RoleRoute roles={['sec_adj_air']}><PotentialitesPage /></RoleRoute> } />
-      {/* ── Manifestes : lecture, et discrimination finale du COMBORD ── */}
-      <Route path="/manifestes/*" element={<PrivateRoute><ManifestesPage /></PrivateRoute>} />
+        {/* ── Planification et diffusion ── */}
+        <Route path="vols/*" element={<VolsPage />} />
+        <Route path="scops"  element={<Role roles={['scops', 'admin']}><ScopsPage /></Role>} />
 
-      {/*
-        Deux espaces d'autorité centrale, strictement cloisonnés : chaque garde
-        ne nomme QU'UN rôle, en miroir du cloisonnement des clés de chiffrement
-        côté service.
-      */}
-      <Route path="/cemaa/*" element={<RoleRoute roles={['cemaa']}><CemaaPage /></RoleRoute>} />
-      <Route path="/mage/*"  element={<RoleRoute roles={['mage']}><MagePage /></RoleRoute>} />
+        {/*
+          Listes : ouvert à tous les rôles du circuit. Le serveur ne renvoie que
+          les listes du périmètre de l'appelant — un écran vide est la réponse
+          correcte pour quelqu'un qui n'a rien à traiter, et il vaut mieux qu'une
+          redirection silencieuse qu'on prend pour une panne.
+        */}
+        <Route path="listes"     element={<ListesPage />} />
+        <Route path="listes/:id" element={<ListeDetailPage />} />
+        <Route path="potentialites" element={<Role roles={['sec_adj_air']}><PotentialitesPage /></Role>} />
 
-      <Route path="/exploitation" element={
-        <RoleRoute roles={['admin', 'combase', 'comgmo', 'comsecbase', 'comea', 'scops', 'cemaa', 'mage']}>
-          <ExploitationPage />
-        </RoleRoute>
-      } />
+        {/* ── Manifestes : lecture, et discrimination finale du COMBORD ── */}
+        <Route path="manifestes/*" element={<ManifestesPage />} />
 
-      {/* Archives : ouvert à tous, cloisonné par base et RMIA côté serveur. */}
-      <Route path="/archives" element={<PrivateRoute><ArchivesPage /></PrivateRoute>} />
+        {/*
+          Deux espaces d'autorité centrale, strictement cloisonnés : chaque garde
+          ne nomme QU'UN rôle, en miroir du cloisonnement des clés de chiffrement
+          côté service.
+        */}
+        <Route path="cemaa/*" element={<Role roles={['cemaa']}><CemaaPage /></Role>} />
+        <Route path="mage/*"  element={<Role roles={['mage']}><MagePage /></Role>} />
 
-      <Route path="/admin/*" element={<RoleRoute roles={['admin']}><AdminPage /></RoleRoute>} />
-      <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
+        <Route path="exploitation" element={
+          <Role roles={['admin', 'combase', 'comgmo', 'comsecbase', 'comea', 'scops', 'cemaa', 'mage']}>
+            <ExploitationPage />
+          </Role>
+        } />
+
+        {/* Archives : ouvert à tous, cloisonné par base et RMIA côté serveur. */}
+        <Route path="archives" element={<ArchivesPage />} />
+
+        <Route path="admin/*" element={<Role roles={['admin']}><AdminPage /></Role>} />
+        <Route path="profile" element={<ProfilePage />} />
+      </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

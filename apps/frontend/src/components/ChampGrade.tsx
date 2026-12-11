@@ -21,7 +21,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   Armee, ARMEES_ORDONNEES, GRADES_PAR_ARMEE, LIBELLE_ARMEE, trouverGrade,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 interface Props {
   valeur: string;

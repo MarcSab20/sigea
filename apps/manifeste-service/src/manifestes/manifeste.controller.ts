@@ -8,9 +8,9 @@
 import {
   Controller, Get, Patch, Put, Body, Param, UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { JwtPayload, RoleUtilisateur } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { JwtPayload, RoleUtilisateur } from '@pegase/shared-types';
 import { ManifesteService } from './manifeste.service';
 import { RetraitDto, EquipageDto } from './dto/manifeste.dto';
 

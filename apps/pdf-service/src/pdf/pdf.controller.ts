@@ -5,8 +5,8 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { AuthGuard } from '@nestjs/passport';
-import { CurrentUser } from '@sigea/shared-auth';
-import { JwtPayload } from '@sigea/shared-types';
+import { CurrentUser } from '@pegase/shared-auth';
+import { JwtPayload } from '@pegase/shared-types';
 import { PdfService } from './pdf.service';
 import { ManifesteDataService } from './manifeste-data.service';
 import { ListeDataService } from './liste-data.service';

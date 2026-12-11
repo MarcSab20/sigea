@@ -85,8 +85,10 @@ function DemoManifeste({ actif }: { actif: boolean }): React.ReactElement {
         ))}
 
         <div className="lp-demo__jauge" data-etat={s.etat}>
-          <span style={{ width: `${Math.min(100, s.charge)}%` }} />
-          {s.charge > 100 && <em style={{ width: `${s.charge - 100}%` }} />}
+          {/* Proportions identiques à l'ancien partage en largeur : la part
+              conforme et le dépassement se rapportent au total affiché. */}
+          <span style={{ '--a': Math.min(100, s.charge) / Math.max(100, s.charge) } as React.CSSProperties} />
+          <em style={{ '--b': s.charge > 100 ? (s.charge - 100) / s.charge : 0 } as React.CSSProperties} />
         </div>
 
         <div className="lp-demo__pied">
@@ -132,7 +134,7 @@ function DemoCircuit({ actif }: { actif: boolean }): React.ReactElement {
               <span className="lp-demo__nom">{n}</span>
             </div>
           ))}
-          <div className="lp-demo__fil"><span style={{ width: `${(at / (NIVEAUX.length - 1)) * 100}%` }} /></div>
+          <div className="lp-demo__fil"><span style={{ '--p': at / (NIVEAUX.length - 1) } as React.CSSProperties} /></div>
         </div>
 
         <div className="lp-demo__msg" data-on={rejet ? '1' : '0'}>
@@ -275,7 +277,7 @@ export default function SectionFonctions(): React.ReactElement {
   return (
     <Section id="systeme" fond="var(--ink-900)">
       <TitreSection
-        sur="Ce que fait SIGEA"
+        sur="Ce que fait PÉGASE"
         titre={<>Un manifeste,<br />une chaîne, une preuve</>}
         sous="Quatre fonctions structurent le système. Chacune répond à une faiblesse précise du circuit papier — ouvrez-en une pour la voir fonctionner."
       />

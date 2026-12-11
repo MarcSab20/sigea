@@ -12,7 +12,7 @@ import {
   IsNumber, ValidateNested, MinLength, Min, ArrayMinSize, ArrayMaxSize, Matches, IsUUID,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { TypeMission } from '@sigea/shared-types';
+import { TypeMission } from '@pegase/shared-types';
 
 /**
  * Point de l'itinéraire APRÈS le départ.
@@ -45,7 +45,7 @@ export class CreateVolDto {
 
   // ── Commandant de bord ──
   /**
-   * Compte SIGEA du commandant de bord. OBLIGATOIRE.
+   * Compte PÉGASE du commandant de bord. OBLIGATOIRE.
    * Le service vérifie en outre que ce compte porte bien le rôle `combord` et
    * qu'il est actif : un identifiant valide mais rattaché à un autre rôle
    * produirait le même blocage, plus tard et plus difficile à diagnostiquer.

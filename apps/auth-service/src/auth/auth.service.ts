@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
-import { PrismaService } from '@sigea/shared-database';
-import { RoleUtilisateur, Rmia, DelegationJwt } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { RoleUtilisateur, Rmia, DelegationJwt } from '@pegase/shared-types';
 import { OtpService } from '../otp/otp.service';
 import { BackupCodeService } from '../backup/backup-code.service';
 import { SecurityService, LoginContext } from '../security/security.service';

@@ -1,6 +1,6 @@
 import { Controller, Get, Patch, Post, Param, Body, UseGuards, ParseUUIDPipe } from '@nestjs/common';
-import { JwtAuthGuard, CurrentUser } from '@sigea/shared-auth';
-import { JwtPayload } from '@sigea/shared-types';
+import { JwtAuthGuard, CurrentUser } from '@pegase/shared-auth';
+import { JwtPayload } from '@pegase/shared-types';
 import { IsBoolean, IsOptional, IsEmail, IsString, MaxLength } from 'class-validator';
 import { ProfileService } from './profile.service';
 

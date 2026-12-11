@@ -1,6 +1,6 @@
 // apps/notification-service/src/main.ts
 import { NestFactory } from '@nestjs/core';
-import { configurerOpenApi } from '@sigea/shared-openapi';
+import { configurerOpenApi } from '@pegase/shared-openapi';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { NotificationServiceModule } from './notification-service.module';
 import { RedisIoAdapter } from './adapters/redis-io.adapter';
@@ -31,13 +31,13 @@ async function bootstrap(): Promise<void> {
   // voir configurerOpenApi(). À placer APRÈS setGlobalPrefix, sinon les chemins
   // documentés omettraient le préfixe /api.
   configurerOpenApi(app, {
-    titre: 'SIGEA — Service Notifications',
-    description: "API du service notifications du Système Intégré de Gestion des Escales Aériennes.",
+    titre: 'PÉGASE — Service Notifications',
+    description: "API du service notifications de PÉGASE (Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales).",
   });
 
 
   const port = process.env.PORT ?? 3007;
   await app.listen(port);
-  logger.log(`Notification Service SIGEA running on port ${port}`);
+  logger.log(`Notification Service PÉGASE running on port ${port}`);
 }
 bootstrap();

@@ -1,7 +1,7 @@
 // apps/frontend/src/app/landing/LandingPage.tsx
 //
 // ═══════════════════════════════════════════════════════════════════════════
-// SIGEA — Vitrine publique
+// PÉGASE — Vitrine publique
 // ═══════════════════════════════════════════════════════════════════════════
 //
 // Direction artistique : « Le bureau d'ordre ».
@@ -29,7 +29,7 @@
 //   • `prefers-reduced-motion` et le pilotage clavier sont livrés avec les
 //     animations, pas en rattrapage.
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronDown, Fingerprint, ShieldCheck, Lock } from 'lucide-react';
 
@@ -63,26 +63,23 @@ function EnTete(): React.ReactElement {
   return (
     <header className={`lp-header ${colle ? 'is-stuck' : ''}`}>
       <div className="lp-wrap lp-header__in">
-        <a href="#top" style={{ display: 'inline-flex', alignItems: 'center', gap: 13 }}>
-          <Insigne taille={36} />
+        <a href="#top" style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+          <Insigne taille={40} />
           <span>
+            <span className="lp-wordmark">PÉGASE</span>
             <span style={{
-              display: 'block', fontFamily: 'var(--f-display)', fontSize: 22,
-              fontWeight: 700, letterSpacing: '.14em', lineHeight: 1,
-            }}>SIGEA</span>
-            <span className="lp-data" style={{
-              display: 'block', marginTop: 4, fontSize: 8.5,
-              letterSpacing: '.16em', color: 'var(--fg-dim)',
-            }}>FORCES AÉRIENNES CAMEROUNAISES</span>
+              display: 'block', marginTop: 5, fontSize: 10, opacity: .82,
+            }}>Forces Aériennes Camerounaises</span>
           </span>
+          <span className="lp-tag lp-hide-sm" style={{ marginLeft: 6 }}>DIFFUSION RESTREINTE</span>
         </a>
 
         <nav className="lp-nav lp-hide-sm" aria-label="Sections de la page">
           {ANCRES.map((a) => <a key={a.id} href={`#${a.id}`}>{a.libelle}</a>)}
         </nav>
 
-        <Link to="/login" className="lp-btn lp-btn--primary"
-              style={{ padding: '10px 20px', fontSize: 15 }}>
+        <Link to="/login" className="lp-btn lp-btn--or"
+              style={{ padding: '9px 18px', fontSize: 13 }}>
           Se connecter
         </Link>
       </div>
@@ -102,10 +99,10 @@ function Chiffre({ valeur, suffixe, libelle }:
   return (
     <div ref={ref}>
       <div style={{
-        fontFamily: 'var(--f-display)', fontSize: 44, fontWeight: 600,
-        lineHeight: 1, color: 'var(--fg)',
+        fontFamily: 'var(--f-display)', fontStyle: 'normal', fontSize: 42,
+        lineHeight: 1, color: 'var(--navy)', fontVariantNumeric: 'tabular-nums',
       }}>
-        {n}<span style={{ fontSize: 20, color: 'var(--green)' }}>{suffixe}</span>
+        {n}<span style={{ fontSize: 20, color: 'var(--or)' }}>{suffixe}</span>
       </div>
       <div className="lp-small" style={{
         marginTop: 8, fontFamily: 'var(--f-data)', fontSize: 10.5,
@@ -191,13 +188,16 @@ function Heros(): React.ReactElement {
                 </span>
               ))}
               <span className="lp-curtain" style={{ '--lp-delay': '390ms' } as React.CSSProperties}>
-                <span style={{ color: 'var(--green)' }}>plus en route.</span>
+                <span style={{ color: 'var(--navy)' }}>
+                  <span style={{ textDecoration: 'underline', textDecorationColor: 'var(--or)',
+                    textDecorationThickness: 4, textUnderlineOffset: 8 }}>plus en route.</span>
+                </span>
               </span>
             </h1>
 
             <Reveler delai={520}>
               <p className="lp-lead" style={{ marginTop: 26, maxWidth: 480 }}>
-                SIGEA dématérialise la chaîne du manifeste d&apos;escale, de sa rédaction
+                PÉGASE dématérialise la chaîne du manifeste d&apos;escale, de sa rédaction
                 par le chef d&apos;escale jusqu&apos;au visa du commandant de bord. Chaque
                 signature est horodatée, chaque version du contenu est figée, et chaque
                 tirage porte une empreinte vérifiable.
@@ -290,7 +290,7 @@ function SectionPreuve(): React.ReactElement {
           </Reveler>
           <Reveler delai={140}>
             <p className="lp-lead" style={{ marginTop: 18, maxWidth: 520 }}>
-              Le tirage papier reste indispensable en escale. SIGEA ne cherche pas à le
+              Le tirage papier reste indispensable en escale. PÉGASE ne cherche pas à le
               supprimer : il lui adjoint un code de contrôle. Sa lecture compare
               l&apos;empreinte imprimée à celle enregistrée et répond par oui ou par non.
             </p>
@@ -308,15 +308,15 @@ function SectionPreuve(): React.ReactElement {
               <Reveler key={r.t} delai={200 + i * 70}>
                 <div style={{
                   display: 'flex', gap: 15, padding: '15px 17px',
-                  border: '1px solid var(--line)', borderRadius: 2, background: 'var(--ink-850)',
+                  border: '1px solid var(--line)', borderRadius: 10, background: '#fff',
                 }}>
                   <span style={{ color: 'var(--green)', flexShrink: 0, marginTop: 2 }}>
                     <r.I size={19} strokeWidth={1.7} />
                   </span>
                   <span>
                     <span style={{
-                      display: 'block', fontFamily: 'var(--f-display)', fontSize: 16,
-                      fontWeight: 600, letterSpacing: '.05em', textTransform: 'uppercase',
+                      display: 'block', fontFamily: 'var(--f-display)', fontStyle: 'normal',
+                      fontSize: 16, fontWeight: 'bold', color: 'var(--navy)',
                     }}>{r.t}</span>
                     <span className="lp-body" style={{ display: 'block', marginTop: 6, fontSize: 13.5 }}>
                       {r.d}
@@ -375,9 +375,9 @@ function PiedDePage(): React.ReactElement {
         gap: 16, flexWrap: 'wrap', alignItems: 'center',
       }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-          <Insigne taille={28} />
+          <Insigne taille={30} />
           <span className="lp-data" style={{ color: 'var(--fg-dim)', fontSize: 11 }}>
-            SIGEA · FORCES AÉRIENNES CAMEROUNAISES · FAC/DSIC
+            PÉGASE · FORCES AÉRIENNES CAMEROUNAISES · FAC/DSIC
           </span>
         </span>
         <span className="lp-data" style={{ color: 'var(--fg-mute)', fontSize: 11 }}>
@@ -392,9 +392,37 @@ function PiedDePage(): React.ReactElement {
    PAGE
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/**
+ * Fige les boucles d'animation des sections hors du champ de vision.
+ *
+ * Un SEUL observateur pour toute la page, posé sur les blocs de premier
+ * niveau. Il bascule `data-hors` ; la feuille de style met alors en pause
+ * toutes les animations qu'ils contiennent. Le radar du héros, les tracés en
+ * pointillé (repeints à chaque frame) et le rail défilant cessaient sinon de
+ * consommer dès qu'on avait quitté le haut de page… sans jamais s'arrêter.
+ */
+function usePauseHorsChamp(racine: React.RefObject<HTMLElement>): void {
+  useEffect(() => {
+    const el = racine.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const blocs = el.querySelectorAll<HTMLElement>(':scope > main > section, :scope > main > .lp-rail');
+    const obs = new IntersectionObserver((entrees) => {
+      for (const e of entrees) {
+        if (e.isIntersecting) e.target.removeAttribute('data-hors');
+        else e.target.setAttribute('data-hors', '1');
+      }
+    }, { rootMargin: '120px 0px' });
+    blocs.forEach((b) => obs.observe(b));
+    return () => obs.disconnect();
+  }, [racine]);
+}
+
 export default function LandingPage(): React.ReactElement {
+  const racine = useRef<HTMLDivElement>(null);
+  usePauseHorsChamp(racine);
+
   return (
-    <div className="lp-root" id="top">
+    <div className="lp-root" id="top" ref={racine}>
       <EnTete />
       <main>
         <Heros />

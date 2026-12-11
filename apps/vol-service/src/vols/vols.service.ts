@@ -4,13 +4,13 @@ import {
   Injectable, NotFoundException, BadRequestException, ConflictException, Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   StatutVol, TypeMission, RoleUtilisateur, Rmia, JwtPayload,
   Perimetre, perimetreEffectif, rmiasCouvertes, rolesEffectifs, rmiaDeRegionStrict,
-} from '@sigea/shared-types';
-import { EventPublisher } from '@sigea/shared-messaging';
-import { VOL_EVENTS } from '@sigea/shared-events';
+} from '@pegase/shared-types';
+import { EventPublisher } from '@pegase/shared-messaging';
+import { VOL_EVENTS } from '@pegase/shared-events';
 import { CreateVolDto } from './dto/create-vol.dto';
 
 @Injectable()

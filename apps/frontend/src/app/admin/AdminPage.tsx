@@ -259,7 +259,7 @@ function UtilisateursTab(): React.ReactElement {
             Verrouillés ({verrouilles.length})
           </button>
           <button onClick={openCreate} className="ad-btn ad-btn-lift" style={{ padding: '8px 18px',
-            background: T.green, border: 'none', borderRadius: 6, color: '#fff', fontSize: 13,
+            background: T.navy, border: 'none', borderRadius: 6, color: '#fff', fontSize: 13,
             fontWeight: 600, cursor: 'pointer' }}>
             + Nouvel utilisateur
           </button>
@@ -462,7 +462,7 @@ function UtilisateursTab(): React.ReactElement {
               background: T.bgAlt, border: `1px solid ${T.border}`, borderRadius: 6,
               color: T.textSub, fontSize: 13, cursor: 'pointer' }}>Annuler</button>
             <button onClick={handleSave} disabled={saving} style={{ padding: '9px 24px',
-              background: saving ? T.textMute : T.green, border: 'none',
+              background: saving ? T.textMute : T.navy, border: 'none',
               borderRadius: 6, color: '#fff', fontSize: 13, fontWeight: 600,
               cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? 'Enregistrement…' : editUser ? 'Mettre à jour' : 'Créer l\'utilisateur'}
@@ -645,7 +645,7 @@ function BasesTab(): React.ReactElement {
           <div style={{ fontSize: 13, fontWeight: 600, color: T.text }}>
             Bases aériennes ({bases.length})
           </div>
-          <button onClick={openCreate} style={{ padding: '8px 18px', background: T.green,
+          <button onClick={openCreate} style={{ padding: '8px 18px', background: T.navy,
             border: 'none', borderRadius: 6, color: '#fff', fontSize: 13,
             fontWeight: 600, cursor: 'pointer' }}>
             + Nouvelle base
@@ -702,7 +702,7 @@ function BasesTab(): React.ReactElement {
               background: T.bgAlt, border: `1px solid ${T.border}`, borderRadius: 6,
               color: T.textSub, fontSize: 13, cursor: 'pointer' }}>Annuler</button>
             <button onClick={handleSave} disabled={saving} style={{ padding: '9px 24px',
-              background: saving ? T.textMute : T.green, border: 'none',
+              background: saving ? T.textMute : T.navy, border: 'none',
               borderRadius: 6, color: '#fff', fontSize: 13, fontWeight: 600,
               cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? 'Enregistrement…' : editBase ? 'Mettre à jour' : 'Créer'}
@@ -955,10 +955,10 @@ function SystemeTab(): React.ReactElement {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <Card style={{ padding: '16px 20px' }}>
             <div style={{ fontSize: 13, fontWeight: 600, color: T.text, marginBottom: 14 }}>
-              Informations SIGEA
+              Informations PÉGASE
             </div>
             {[
-              ['Version', 'SIGEA v1.0.0'],
+              ['Version', 'PÉGASE v1.0.0'],
               ['Environnement', 'Production — Intranet FAC'],
               ['Base de données', 'PostgreSQL 16 + Prisma ORM'],
               ['Cache', 'Redis 7'],
@@ -1117,7 +1117,7 @@ function SecuriteMfaTab(): React.ReactElement {
             <div style={{ display: 'flex', gap: 8 }}>
               <button disabled={busy === r.id}
                 onClick={() => act(r.id, () => api.post(`/auth/admin/mfa-reset-requests/${r.id}/approuver`))}
-                style={{ padding: '6px 14px', background: T.green, border: 'none',
+                style={{ padding: '6px 14px', background: T.navy, border: 'none',
                   borderRadius: 5, color: '#fff', fontSize: 12, fontWeight: 600,
                   cursor: 'pointer' }}>Approuver</button>
               <button disabled={busy === r.id}
@@ -1240,11 +1240,11 @@ export default function AdminPage(): React.ReactElement {
     <div>
       {/* En-tête */}
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 700, color: T.text, fontFamily: T.display }}>
+        <h1 style={{ fontSize: 21, fontWeight: 700, color: T.navy, fontFamily: T.display }}>
           Administration
         </h1>
         <p style={{ fontSize: 13, color: T.textDim, marginTop: 4 }}>
-          Gestion des utilisateurs, bases, audit et système SIGEA
+          Gestion des utilisateurs, bases, audit et système PÉGASE
         </p>
       </div>
 
@@ -1254,8 +1254,8 @@ export default function AdminPage(): React.ReactElement {
         {ADMIN_TABS.map(tab => (
           <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{
             padding: '10px 22px', background: 'transparent', border: 'none',
-            borderBottom: activeTab === tab.key ? `2px solid ${T.green}` : '2px solid transparent',
-            color: activeTab === tab.key ? T.green : T.textSub,
+            borderBottom: activeTab === tab.key ? `2px solid ${T.navy}` : '2px solid transparent',
+            color: activeTab === tab.key ? T.navy : T.textSub,
             fontSize: 13, fontWeight: activeTab === tab.key ? 600 : 400,
             cursor: 'pointer', marginBottom: -2, transition: 'all 0.15s',
             display: 'flex', alignItems: 'center', gap: 7,

@@ -1,8 +1,8 @@
 import {
   Controller, Post, Patch, Get, Body, Param, Query, UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles } from '@sigea/shared-auth';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles } from '@pegase/shared-auth';
+import { RoleUtilisateur } from '@pegase/shared-types';
 import { AdminService } from './admin.service';
 import { CreateUtilisateurDto } from './dto/create-utilisateur.dto';
 import { UpdateUtilisateurDto } from './dto/update-utilisateur.dto';

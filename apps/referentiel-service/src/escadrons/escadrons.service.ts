@@ -28,8 +28,8 @@ import {
   NotFoundException,
   Logger,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { RoleUtilisateur } from '@pegase/shared-types';
 import { CreateEscadronDto, UpdateEscadronDto } from './dto/escadrons.dto';
 
 /** Forme exposée à l'IHM. `libelle` est calculé, jamais stocké. */

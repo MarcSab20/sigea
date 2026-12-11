@@ -23,11 +23,11 @@ import {
   Injectable, BadRequestException, ForbiddenException, NotFoundException,
   ConflictException, Logger,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, RoleUtilisateur, EtapeListe, StatutListe,
   rolesEffectifs, ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 @Injectable()
 export class DelegationService {

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { useRevelation, useModale } from './Uselandingmotion';
 import { VISUELS, type Visuel } from './landing.data';
+import Embleme from '@/components/Embleme';
 
 /* ─────────────────────────────────────────────────────────────────────────
    Révélation à l'entrée dans le champ
@@ -133,14 +134,7 @@ export function Insigne({ taille = 38 }: { taille?: number }): React.ReactElemen
     );
   }
 
-  return (
-    <svg width={taille} height={taille} viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="1" y="1" width="38" height="38" rx="3" fill="none"
-            stroke="var(--green-line)" strokeWidth="1.4" />
-      <path d="M8 26 L20 9 L32 26 L26 26 L20 17 L14 26 Z" fill="var(--green)" />
-      <rect x="8" y="29" width="24" height="2.4" fill="var(--green)" opacity=".55" />
-    </svg>
-  );
+  return <Embleme taille={taille} libelle="" />;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

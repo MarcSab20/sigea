@@ -3,9 +3,9 @@
 import {
   Controller, Post, Patch, Body, Param, UseGuards, ParseUUIDPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { RoleUtilisateur, JwtPayload } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { RoleUtilisateur, JwtPayload } from '@pegase/shared-types';
 import { DiffusionService } from './diffusion.service';
 import { AllocationQuotaDto, AjustementQuotaDto } from '../vols/dto/allocation-quota.dto';
 

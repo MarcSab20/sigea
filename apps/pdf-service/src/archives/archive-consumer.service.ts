@@ -19,11 +19,11 @@
 
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import * as amqp from 'amqplib';
-import { LISTE_EVENTS } from '@sigea/shared-events';
-import { SIGEA_EXCHANGE } from '@sigea/shared-messaging';
+import { LISTE_EVENTS } from '@pegase/shared-events';
+import { PEGASE_EXCHANGE } from '@pegase/shared-messaging';
 import { ArchiveService } from './archive.service';
 
-const QUEUE_ARCHIVES = 'sigea.pdf.archives';
+const QUEUE_ARCHIVES = 'pegase.pdf.archives';
 
 interface ClotureEvent {
   liste_id?:     string;
@@ -76,9 +76,9 @@ export class ArchiveConsumer implements OnModuleInit, OnModuleDestroy {
       const channel = await connection.createChannel();
       this.channel = channel;
 
-      await channel.assertExchange(SIGEA_EXCHANGE, 'topic', { durable: true });
+      await channel.assertExchange(PEGASE_EXCHANGE, 'topic', { durable: true });
       await channel.assertQueue(QUEUE_ARCHIVES, { durable: true });
-      await channel.bindQueue(QUEUE_ARCHIVES, SIGEA_EXCHANGE, LISTE_EVENTS.LISTE_CLOTUREE);
+      await channel.bindQueue(QUEUE_ARCHIVES, PEGASE_EXCHANGE, LISTE_EVENTS.LISTE_CLOTUREE);
 
       // prefetch=2 et non 10 : chaque archivage lance un rendu Chromium,
       // gourmand en mémoire. Dix rendus concurrents satureraient le conteneur.

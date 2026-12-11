@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ThrottlerModule } from '@nestjs/throttler';
-import { SharedDatabaseModule } from '@sigea/shared-database';
-import { SharedCryptoModule } from '@sigea/shared-crypto';
-import { IntegrityModule } from '@sigea/shared-integrity';
+import { SharedDatabaseModule } from '@pegase/shared-database';
+import { SharedCryptoModule } from '@pegase/shared-crypto';
+import { IntegrityModule } from '@pegase/shared-integrity';
 import { VerificationController } from './verification.controller';
 import { NumeroAdminController } from './numero-admin.controller';
 import { AuthenticiteService } from './authenticite.service';

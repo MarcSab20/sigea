@@ -4,9 +4,9 @@ import {
   Controller, Get, Post, Patch, Delete, Body, Param, UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
 import { IsString, MinLength, MaxLength } from 'class-validator';
-import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { JwtPayload, RoleUtilisateur, ROLES_SAISIE } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { JwtPayload, RoleUtilisateur, ROLES_SAISIE } from '@pegase/shared-types';
 import { ListesService } from './listes.service';
 import {
   SelectionnerDto, CreateLigneDto, DiscriminerDto, ReordonnerDto,

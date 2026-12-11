@@ -1,6 +1,6 @@
 // libs/shared-integrity/src/integrity.module.ts
 import { Module } from '@nestjs/common';
-import { SharedDatabaseModule } from '@sigea/shared-database';
+import { SharedDatabaseModule } from '@pegase/shared-database';
 import { SnapshotService } from './snapshot.service';
 import { ListeSnapshotService } from './liste-snapshot.service';
 

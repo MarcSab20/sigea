@@ -1,8 +1,8 @@
 {
-  "name": "sigea",
+  "name": "pegase",
   "version": "1.0.0",
   "private": true,
-  "description": "Système Intégré de Gestion des Escales Aériennes — FAC",
+  "description": "Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales — FAC",
   "workspaces": [
     "apps/*",
     "libs/*"

@@ -10,13 +10,13 @@
 // qui n'y a pas droit.
 
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   NiveauConfidentialite, RoleUtilisateur, JwtPayload, Rmia,
   EtapeListe, MentionVisa, Priorite, NatureLigne, OrigineEnregistrement,
   Perimetre, perimetreEffectif, rolesEffectifs, rmiasCouvertes,
   repartirParPriorite, ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import { ListeRenderData, LigneRenderData } from './liste-template';
 
 @Injectable()

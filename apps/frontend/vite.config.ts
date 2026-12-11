@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@sigea/shared-types': path.resolve(__dirname, '../../libs/shared-types/src'),
+      '@pegase/shared-types': path.resolve(__dirname, '../../libs/shared-types/src'),
     },
   },
   server: {

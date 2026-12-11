@@ -4,9 +4,9 @@ import {
   Controller, Get, Post, Patch, Body, Param, UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
-import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { RoleUtilisateur, JwtPayload, ROLES_CREATION_VOL } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { RoleUtilisateur, JwtPayload, ROLES_CREATION_VOL } from '@pegase/shared-types';
 import { VolsService } from './vols.service';
 import { CreateVolDto } from './dto/create-vol.dto';
 
@@ -25,7 +25,7 @@ export class VolsController {
    * Le COMGMO en est retiré : il n'est plus planificateur, seulement
    * délégataire possible du COMBASE pour la discrimination des listes.
    *
-   * La liste vient de ROLES_CREATION_VOL (@sigea/shared-types), lue aussi par
+   * La liste vient de ROLES_CREATION_VOL (@pegase/shared-types), lue aussi par
    * l'IHM : un bouton ne peut pas s'afficher pour un rôle que le serveur
    * refusera.
    */

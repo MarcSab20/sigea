@@ -1,6 +1,6 @@
 // libs/shared-types/src/circuit-liste.spec.ts
 //
-// Ces tests portent sur la seule arithmétique de SIGEA dont une erreur produit
+// Ces tests portent sur la seule arithmétique de PÉGASE dont une erreur produit
 // un surplus physique à bord. Le reste du système peut être rattrapé par un
 // humain ; un siège vendu deux fois se découvre sur le tarmac.
 

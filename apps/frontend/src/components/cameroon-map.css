@@ -6,7 +6,9 @@
    Toutes les animations reposent sur `transform`, `opacity` et
    `stroke-dashoffset` — aucune ne déclenche de recalcul de mise en page.
    La carte tourne en permanence sur un écran de veille : c'est la contrainte
-   qui a dicté ces choix.
+   qui a dicté ces choix. `stroke-dashoffset` demande malgré tout une
+   repeinte du tracé à chaque frame : les boucles sont donc figées dès que la
+   carte sort du champ (attribut `data-hors`, posé par CameroonMap.tsx).
 
    Portée : tout est préfixé `.cm-`.
    =========================================================================== */
@@ -15,6 +17,9 @@
   --cm-out: cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
 }
+.cm-root[data-hors='1'] *,
+.cm-root[data-hors='1'] *::before,
+.cm-root[data-hors='1'] *::after { animation-play-state: paused !important; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    1 · RÉGIONS
@@ -95,7 +100,9 @@
 .cm-base[data-on='1'] .cm-base__pt { transform: scale(1.32); }
 
 .cm-base__txt {
-  transition: fill .22s ease, font-weight .22s ease;
+  /* Pas de transition sur font-weight : elle relance la mise en page du
+     texte SVG à chaque frame. La graisse bascule net, la couleur glisse. */
+  transition: fill .22s ease;
   pointer-events: none;
   user-select: none;
 }

@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
-import { SharedDatabaseModule } from '@sigea/shared-database';
+import { SharedDatabaseModule } from '@pegase/shared-database';
 import { BasesModule } from './bases/bases.module';
 import { AeronefsModule } from './aeronefs/aeronefs.module';
 import { PersonnelsModule } from './personnels/personnels.module';

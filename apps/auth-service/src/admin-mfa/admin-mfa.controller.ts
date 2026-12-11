@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Param, Body, UseGuards, ParseUUIDPipe } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { RoleUtilisateur, JwtPayload } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { RoleUtilisateur, JwtPayload } from '@pegase/shared-types';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
 import { AdminMfaService } from './admin-mfa.service';
 

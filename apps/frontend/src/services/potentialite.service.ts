@@ -8,7 +8,7 @@
 // l'import dans `hooks/useListes.ts`.
 
 import { api } from '@/lib/api';
-import type { CategoriePassager, Priorite, Rmia, NaturePiece } from '@sigea/shared-types';
+import type { CategoriePassager, Priorite, Rmia, NaturePiece } from '@pegase/shared-types';
 
 export interface PieceJointe {
   id: string;

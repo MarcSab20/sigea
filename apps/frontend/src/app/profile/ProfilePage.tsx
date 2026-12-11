@@ -70,7 +70,7 @@ export default function ProfilePage(): React.ReactElement {
   return (
     <div>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 700, color: T.text, fontFamily: T.display }}>Mon profil</h1>
+        <h1 style={{ fontSize: 21, fontWeight: 700, color: T.navy, fontFamily: T.display }}>Mon profil</h1>
         <p style={{ fontSize: 13, color: T.textDim, marginTop: 4 }}>Sécurité, notifications et paramètres</p>
       </div>
 

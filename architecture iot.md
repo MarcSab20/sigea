@@ -1,4 +1,4 @@
-# Architecture IoT SIGEA — Recommandations capteurs aéronefs FAC
+# Architecture IoT PÉGASE — Recommandations capteurs aéronefs FAC
 
 ## Capteurs recommandés par aéronef
 
@@ -26,7 +26,7 @@
 - **Sécurité** : chiffrement AES-256, authentification certificat par aéronef
 - **Stockage bord** : SD card black-box en cas de perte signal
 
-### Données temps réel SIGEA
+### Données temps réel PÉGASE
 ```json
 {
   "aeronef_id": "TJ-AAF",

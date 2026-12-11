@@ -9,8 +9,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
-import { SharedDatabaseModule } from '@sigea/shared-database';
-import { AuditModule } from '@sigea/shared-audit';
+import { SharedDatabaseModule } from '@pegase/shared-database';
+import { AuditModule } from '@pegase/shared-audit';
 import { HealthModule } from './health/health.module';
 import { NotificationModule } from './notifications/notification.module';
 import { EventsConsumerModule } from './events/events-consumer.module';

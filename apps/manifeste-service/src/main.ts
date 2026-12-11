@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { configurerOpenApi } from '@sigea/shared-openapi';
+import { configurerOpenApi } from '@pegase/shared-openapi';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { ManifesteServiceModule } from './manifeste-service.module';
 
@@ -12,12 +12,12 @@ async function bootstrap(): Promise<void> {
   // voir configurerOpenApi(). À placer APRÈS setGlobalPrefix, sinon les chemins
   // documentés omettraient le préfixe /api.
   configurerOpenApi(app, {
-    titre: 'SIGEA — Service Manifestes',
-    description: "API du service manifestes du Système Intégré de Gestion des Escales Aériennes.",
+    titre: 'PÉGASE — Service Manifestes',
+    description: "API du service manifestes de PÉGASE (Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales).",
   });
 
   const port = process.env.PORT ?? 3004;
   await app.listen(port);
-  logger.log(`Manifeste Service SIGEA running on port ${port}`);
+  logger.log(`Manifeste Service PÉGASE running on port ${port}`);
 }
 bootstrap();

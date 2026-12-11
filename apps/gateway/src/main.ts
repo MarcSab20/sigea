@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { configurerOpenApi } from '@sigea/shared-openapi';
+import { configurerOpenApi } from '@pegase/shared-openapi';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { json } from 'express';
 import { GatewayModule } from './gateway.module';
@@ -50,12 +50,12 @@ async function bootstrap(): Promise<void> {
   // voir configurerOpenApi(). À placer APRÈS setGlobalPrefix, sinon les chemins
   // documentés omettraient le préfixe /api.
   configurerOpenApi(app, {
-    titre: 'SIGEA — API Gateway',
-    description: "API du api gateway du Système Intégré de Gestion des Escales Aériennes.",
+    titre: 'PÉGASE — API Gateway',
+    description: "API du api gateway de PÉGASE (Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales).",
   });
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
-  logger.log(`API Gateway SIGEA running on port ${port} — origines CORS : ${origines.join(', ')}`);
+  logger.log(`API Gateway PÉGASE running on port ${port} — origines CORS : ${origines.join(', ')}`);
 }
 bootstrap();

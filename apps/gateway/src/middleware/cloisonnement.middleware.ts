@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { Request, Response, NextFunction } from 'express';
-import { JwtPayload } from '@sigea/shared-types';
+import { JwtPayload } from '@pegase/shared-types';
 
 /**
  * Injecte le contexte d'habilitation dans les en-têtes transmis aux services.

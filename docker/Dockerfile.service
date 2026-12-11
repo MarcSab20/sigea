@@ -3,7 +3,7 @@ ARG SERVICE
 WORKDIR /app
 
 COPY package*.json ./
-# Résolution des alias @sigea/* vers les SOURCES pour la compilation conteneur.
+# Résolution des alias @pegase/* vers les SOURCES pour la compilation conteneur.
 # (Le workspace Nx continue de viser dist/libs/* via le vrai tsconfig.base.json ;
 #  on ne substitue le fichier QUE dans l'image.)
 COPY docker/tsconfig.docker-base.json ./tsconfig.base.json
@@ -33,7 +33,7 @@ ENV SERVICE=${SERVICE}
 # openssl : requis par Prisma. Chromium : uniquement pour le pdf-service
 # (Puppeteer), car `npm ci --ignore-scripts` ne télécharge pas son Chrome.
 RUN apk add --no-cache openssl && \
-    addgroup -g 1001 -S nodejs && adduser -S sigea -u 1001 && \
+    addgroup -g 1001 -S nodejs && adduser -S pegase -u 1001 && \
     if [ "$SERVICE" = "pdf-service" ]; then \
       apk add --no-cache chromium nss freetype harfbuzz ca-certificates ttf-freefont && \
       { [ -e /usr/bin/chromium-browser ] || ln -sf /usr/bin/chromium /usr/bin/chromium-browser; }; \
@@ -45,14 +45,14 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true \
 
 WORKDIR /app
 
-COPY --from=builder --chown=sigea:nodejs /app/dist/out-tsc ./dist
-COPY --from=builder --chown=sigea:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=sigea:nodejs /app/prisma ./prisma
-COPY --from=builder --chown=sigea:nodejs /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder --chown=sigea:nodejs /app/node_modules/@prisma/client ./node_modules/@prisma/client
+COPY --from=builder --chown=pegase:nodejs /app/dist/out-tsc ./dist
+COPY --from=builder --chown=pegase:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=pegase:nodejs /app/prisma ./prisma
+COPY --from=builder --chown=pegase:nodejs /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=builder --chown=pegase:nodejs /app/node_modules/@prisma/client ./node_modules/@prisma/client
 
-RUN mkdir -p /var/lib/sigvea/archives && chown -R sigea:nodejs /var/lib/sigvea
-USER sigea
+RUN mkdir -p /var/lib/pegase/archives && chown -R pegase:nodejs /var/lib/pegase
+USER pegase
 EXPOSE ${PORT:-3000}
 
 CMD ["sh", "-c", "node dist/apps/${SERVICE}/src/main.js"]

@@ -6,7 +6,7 @@ import {
 } from 'class-validator';
 import {
   CategoriePassager, Priorite, StatutPotentialite, NaturePiece,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import { Type } from 'class-transformer';
 
 /**

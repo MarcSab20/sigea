@@ -9,14 +9,14 @@
 //
 // Il n'était importé par aucun composant (deux commentaires seulement le
 // mentionnent), mais `tsc` le compilait avec le reste du frontend et échouait
-// à résoudre `@sigea/shared-database`, qui n'est pas une dépendance du client.
+// à résoudre `@pegase/shared-database`, qui n'est pas une dépendance du client.
 // C'est la cause des deux erreurs de compilation du frontend.
 //
 // Les enrichissements qu'il portait — champs d'état de sécurité — sont repris
 // ici. Le fichier du frontend est à supprimer.
 
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 
 @Injectable()
 export class PersonnelsService {

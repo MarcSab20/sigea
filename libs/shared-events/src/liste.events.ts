@@ -1,6 +1,6 @@
 // libs/shared-events/src/liste.events.ts
 
-import type { Rmia, EtapeListe, MentionVisa } from '@sigea/shared-types';
+import type { Rmia, EtapeListe, MentionVisa } from '@pegase/shared-types';
 
 export const LISTE_EVENTS = {
   /** Liste ouverte à la saisie : le quota vient d'être alloué. */

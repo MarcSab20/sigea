@@ -25,12 +25,12 @@ import {
   ConflictException, Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, RoleUtilisateur, Rmia, Priorite, StatutManifeste,
   Perimetre, perimetreEffectif, rolesEffectifs, rmiasCouvertes,
   repartirParPriorite, ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 @Injectable()
 export class ManifesteService {

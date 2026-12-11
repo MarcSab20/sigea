@@ -1,6 +1,6 @@
 // apps/notification-service/src/events/events-consumer.service.ts
 //
-// Consomme l'exchange « sigea.events » et traduit chaque évènement métier en
+// Consomme l'exchange « pegase.events » et traduit chaque évènement métier en
 // notification persistée puis diffusée.
 //
 // ═══════════════════════════════════════════════════════════════════════════
@@ -20,17 +20,17 @@
 
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import * as amqp from 'amqplib';
-import { VOL_EVENTS, LISTE_EVENTS, CEMAA_EVENTS, ALERT_EVENTS } from '@sigea/shared-events';
-import { SIGEA_EXCHANGE, NOTIFICATION_QUEUE } from '@sigea/shared-messaging';
+import { VOL_EVENTS, LISTE_EVENTS, CEMAA_EVENTS, ALERT_EVENTS } from '@pegase/shared-events';
+import { PEGASE_EXCHANGE, NOTIFICATION_QUEUE } from '@pegase/shared-messaging';
 import {
   TypeNotification, Rmia, EtapeListe,
   LIBELLE_ETAPE_LISTE, rangEtapeListe,
-} from '@sigea/shared-types';
-import { PrismaService } from '@sigea/shared-database';
+} from '@pegase/shared-types';
+import { PrismaService } from '@pegase/shared-database';
 import { NotificationGateway } from '../gateway/notification.gateway';
 import { NotificationService } from '../notifications/notification.service';
 
-interface EvenementSigea {
+interface EvenementPegase {
   vol_id?:         string;
   numero_mission?: string;
   liste_id?:       string;
@@ -51,7 +51,7 @@ interface EvenementSigea {
 @Injectable()
 export class EventsConsumer implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(EventsConsumer.name);
-  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://sigea:sigea@localhost:5672';
+  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://pegase:pegase@localhost:5672';
 
   // @types/amqplib 0.10.x : connect() renvoie ChannelModel, pas Connection.
   private connection?: amqp.ChannelModel;
@@ -98,9 +98,9 @@ export class EventsConsumer implements OnModuleInit, OnModuleDestroy {
 
       const channel = await connection.createChannel();
       this.channel = channel;
-      await channel.assertExchange(SIGEA_EXCHANGE, 'topic', { durable: true });
+      await channel.assertExchange(PEGASE_EXCHANGE, 'topic', { durable: true });
       await channel.assertQueue(NOTIFICATION_QUEUE, { durable: true });
-      await channel.bindQueue(NOTIFICATION_QUEUE, SIGEA_EXCHANGE, '#');
+      await channel.bindQueue(NOTIFICATION_QUEUE, PEGASE_EXCHANGE, '#');
       await channel.prefetch(20);
 
       await channel.consume(NOTIFICATION_QUEUE, (msg) => {
@@ -116,7 +116,7 @@ export class EventsConsumer implements OnModuleInit, OnModuleDestroy {
       });
 
       this.logger.log(
-        `Consommateur prêt (queue « ${NOTIFICATION_QUEUE} », exchange « ${SIGEA_EXCHANGE} »)`,
+        `Consommateur prêt (queue « ${NOTIFICATION_QUEUE} », exchange « ${PEGASE_EXCHANGE} »)`,
       );
     } catch (e) {
       this.logger.warn(
@@ -133,7 +133,7 @@ export class EventsConsumer implements OnModuleInit, OnModuleDestroy {
     setTimeout(() => void this.connect(), 5000);
   }
 
-  private async handle(routingKey: string, p: EvenementSigea): Promise<void> {
+  private async handle(routingKey: string, p: EvenementPegase): Promise<void> {
     switch (routingKey) {
       // ── Planification : le SCOPS doit allouer ──
       //

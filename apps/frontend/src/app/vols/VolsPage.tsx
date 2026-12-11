@@ -7,7 +7,7 @@ import type { AxiosError } from 'axios';
 import {
   Plane, Plus, Trash2, ChevronUp, ChevronDown, Loader2, MapPin, X,
 } from 'lucide-react';
-import { RoleUtilisateur, TypeMission, ROLES_CREATION_VOL } from '@sigea/shared-types';
+import { RoleUtilisateur, TypeMission, ROLES_CREATION_VOL } from '@pegase/shared-types';
 import { api } from '@/lib/api';
 import { useAuthStore } from '@/stores/auth.store';
 import { referentielService, type BaseDB, type AeronefDB } from '@/services/referentiel.service';

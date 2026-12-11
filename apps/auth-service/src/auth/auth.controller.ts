@@ -22,7 +22,14 @@ import { IsString, MinLength, Length, IsOptional, IsBoolean } from 'class-valida
 // Conséquence à connaître : le client n'a plus rien à stocker ni à renvoyer.
 // `POST /auth/refresh` se fait sans corps, le navigateur joint le cookie.
 
-const COOKIE_REFRESH = 'sigea_refresh';
+const COOKIE_REFRESH = 'pegase_refresh';
+/**
+ * Nom du cookie avant le renommage SIGEA → PÉGASE. Encore lu au
+ * rafraîchissement, et effacé à la déconnexion, pour que la mise à jour ne
+ * coupe aucune session ouverte. À retirer après expiration des jetons émis
+ * avant la bascule.
+ */
+const ANCIEN_COOKIE_REFRESH = 'sigea_refresh';
 
 /**
  * Durée du cookie, alignée sur celle du jeton qu'il transporte (8 h).
@@ -199,7 +206,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   refresh(@Req() req: Request) {
-    const token = lireCookie(req, COOKIE_REFRESH);
+    const token = lireCookie(req, COOKIE_REFRESH) ?? lireCookie(req, ANCIEN_COOKIE_REFRESH);
     if (!token) {
       throw new UnauthorizedException('Session expirée — reconnectez-vous');
     }
@@ -218,5 +225,6 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   logout(@Res({ passthrough: true }) res: Response) {
     res.clearCookie(COOKIE_REFRESH, optionsCookie());
+    res.clearCookie(ANCIEN_COOKIE_REFRESH, optionsCookie());
   }
 }

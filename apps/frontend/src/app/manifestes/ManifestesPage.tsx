@@ -23,7 +23,7 @@ import type { AxiosError } from 'axios';
 import {
   Loader2, FileText, Users, Package, UserMinus, RotateCcw, Send, CheckCircle2, Plane,
 } from 'lucide-react';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { RoleUtilisateur } from '@pegase/shared-types';
 import { useAuthStore } from '@/stores/auth.store';
 import { ouvrirDocument } from '@/lib/api';
 import {

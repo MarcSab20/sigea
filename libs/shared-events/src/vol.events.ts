@@ -1,6 +1,6 @@
 // libs/shared-events/src/vol.events.ts
 
-import type { Rmia } from '@sigea/shared-types';
+import type { Rmia } from '@pegase/shared-types';
 
 export const VOL_EVENTS = {
   /** Vol planifié, NON diffusé. Destiné au seul SCOPS. */

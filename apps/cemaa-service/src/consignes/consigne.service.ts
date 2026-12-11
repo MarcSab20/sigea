@@ -10,11 +10,11 @@
 // Ce qui EST séparé, en revanche : la clé de chiffrement. Voir `cle()`.
 
 import { Injectable, NotFoundException, BadRequestException, ForbiddenException, Logger } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { CemaaCryptoService } from '@sigea/shared-crypto';
-import { AutoriteCentrale, StatutConsigne } from '@sigea/shared-types';
-import { CONSIGNE_EVENTS } from '@sigea/shared-events';
-import { EventPublisher } from '@sigea/shared-messaging';
+import { PrismaService } from '@pegase/shared-database';
+import { CemaaCryptoService } from '@pegase/shared-crypto';
+import { AutoriteCentrale, StatutConsigne } from '@pegase/shared-types';
+import { CONSIGNE_EVENTS } from '@pegase/shared-events';
+import { EventPublisher } from '@pegase/shared-messaging';
 import { CreateConsigneDto, UpdateConsigneDto, ConfirmerConsigneDto } from './dto/create-consigne.dto';
 @Injectable()
 export class ConsigneService {

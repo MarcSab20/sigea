@@ -22,7 +22,7 @@ import type { AxiosError } from 'axios';
 import {
   UserPlus, Search, Paperclip, Download, Trash2, X, Archive, Loader2, CalendarDays,
 } from 'lucide-react';
-import { CategoriePassager, Priorite, NaturePiece } from '@sigea/shared-types';
+import { CategoriePassager, Priorite, NaturePiece } from '@pegase/shared-types';
 import { referentielService, type BaseDB } from '@/services/referentiel.service';
 import {
   potentialiteService, LIBELLE_NATURE,

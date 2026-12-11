@@ -4,7 +4,7 @@
 //
 // En tour de contrôle, chaque vol est suivi par un strip cartonné qui descend
 // physiquement de casier en casier, d'un contrôleur au suivant. C'est déjà,
-// littéralement, le circuit de visa de SIGEA.
+// littéralement, le circuit de visa de PÉGASE.
 //
 // ── Ce qui a été enrichi par rapport à la première version ────────────────
 //   • Le strip ACCUMULE ses visas : chaque descente laisse un tampon de plus
@@ -20,7 +20,7 @@
 //
 // Toutes ces animations sont pilotées par `transform` et `opacity` seuls.
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PlaneTakeoff } from 'lucide-react';
 import { CIRCUIT, type Etape } from './landing.data';
 import { TitreSection } from './ui';
@@ -38,12 +38,9 @@ export default function SectionCircuit(): React.ReactElement {
   const compact = useMedia('(max-width: 900px)');
   const pilotage = !reduit && !compact;   // le rack collant n'a de sens qu'au grand écran
 
-  const { ref, progression } = useProgressionDefilement<HTMLDivElement>(pilotage);
+  const { ref, barre, etape } = useProgressionDefilement<HTMLDivElement>(pilotage, CIRCUIT.length);
 
-  const index = useMemo(() => {
-    if (!pilotage) return CIRCUIT.length - 1;
-    return Math.min(CIRCUIT.length - 1, Math.floor(progression * CIRCUIT.length));
-  }, [progression, pilotage]);
+  const index = pilotage ? etape : CIRCUIT.length - 1;
 
   // Bascule transitoire : active uniquement pendant le déplacement.
   const [bouge, setBouge] = useState(false);
@@ -90,8 +87,7 @@ export default function SectionCircuit(): React.ReactElement {
                 <div style={{ marginBottom: 24 }}>
                   <span className="lp-eyebrow">Circuit de validation</span>
                   <div className="lp-progress" style={{ marginTop: 16 }}>
-                    <div className="lp-progress__bar"
-                         style={{ '--p': progression } as React.CSSProperties} />
+                    <div className="lp-progress__bar" ref={barre} />
                   </div>
                 </div>
               )}

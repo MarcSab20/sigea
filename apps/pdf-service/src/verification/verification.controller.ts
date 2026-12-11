@@ -2,7 +2,7 @@
 //
 // Endpoint PUBLIC de vérification d'authenticité. Aucune authentification :
 // c'est le point de scan d'un QR par un contrôleur sur le terrain, qui n'a pas
-// de compte SIGVEA.
+// de compte PÉGASE.
 //
 // Contreparties assumées et traitées ci-dessous :
 //   • aucune donnée de manifeste n'est renvoyée (seulement un verdict) ;
@@ -130,7 +130,7 @@ function pageHtml(r: ResultatVerification, id: string): string {
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Vérification SIGVEA</title>
+<title>Vérification PÉGASE</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#eef0f4;
@@ -156,7 +156,7 @@ function pageHtml(r: ResultatVerification, id: string): string {
 </style></head><body>
 <div class="c">
   <div class="h">
-    <div class="r">Forces Armées Camerounaises — SIGVEA</div>
+    <div class="r">Forces Armées Camerounaises — PÉGASE</div>
     <div class="t">Vérification d'un manifeste d'escale</div>
   </div>
   <div class="v">
@@ -173,7 +173,7 @@ function pageHtml(r: ResultatVerification, id: string): string {
   </div>
   <div class="f">
     Ce contrôle atteste uniquement de la correspondance entre le document présenté et un état
-    signé dans SIGVEA. Il ne divulgue aucune information sur le vol ni sur ses occupants.
+    signé dans PÉGASE. Il ne divulgue aucune information sur le vol ni sur ses occupants.
     Le numéro complet n'est consultable que par l'administrateur du système.
     En cas de doute, se rapprocher du commandement de la base d'escale.
   </div>

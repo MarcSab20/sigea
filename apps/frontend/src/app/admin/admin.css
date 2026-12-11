@@ -45,7 +45,7 @@
   transition: transform .24s var(--ad-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .ad-row-hover:hover { background: #faf8f5; }
+  .ad-row-hover:hover { background: #F4F6F9; }
   .ad-row-hover:hover::before { transform: scaleY(1); }
 }
 
@@ -61,7 +61,7 @@
 .ad-btn:disabled { opacity: .55; cursor: not-allowed; }
 
 @media (hover: hover) and (pointer: fine) {
-  .ad-btn:hover:not(:disabled) { box-shadow: 0 2px 10px rgba(26,26,26,.10); }
+  .ad-btn:hover:not(:disabled) { box-shadow: 0 2px 10px rgba(20,26,66,.10); }
   .ad-btn-lift:hover:not(:disabled) { transform: translateY(-1px); }
 }
 
@@ -158,12 +158,20 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 .ad-skel {
+  position: relative; overflow: hidden;
   border-radius: 4px;
-  background: linear-gradient(90deg, #ede9e1 25%, #f6f3ee 50%, #ede9e1 75%);
-  background-size: 200% 100%;
+  background: #EEF0F3;
+}
+/* Le reflet glisse par `transform` sur un pseudo-élément : animer
+   `background-position`, comme auparavant, repeignait chaque bloc à chaque
+   frame tant que la page chargeait. */
+.ad-skel::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .7) 50%, transparent 100%);
+  transform: translate3d(-100%, 0, 0);
   animation: adSkel 1.3s linear infinite;
 }
-@keyframes adSkel { to { background-position: -200% 0; } }
+@keyframes adSkel { to { transform: translate3d(100%, 0, 0); } }
 
 /* ═══════════════════════════════════════════════════════════════════════
    7 · CHRONOLOGIE DES MOUVEMENTS
@@ -172,7 +180,7 @@
 .ad-fil { position: relative; }
 .ad-fil::before {
   content: ''; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px;
-  background: #d4cfc5; transform: scaleY(0); transform-origin: top;
+  background: #D9DEE5; transform: scaleY(0); transform-origin: top;
   animation: adFil .8s var(--ad-out) .1s forwards;
 }
 @keyframes adFil { to { transform: scaleY(1); } }
@@ -198,7 +206,7 @@
 .ad-deleg { transition: transform .22s var(--ad-out), box-shadow .22s ease,
                         border-color .22s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .ad-deleg:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -10px rgba(26,26,26,.22); }
+  .ad-deleg:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -10px rgba(20,26,66,.22); }
 }
 
 /* Le trait titulaire → suppléant se tire à l'apparition. */

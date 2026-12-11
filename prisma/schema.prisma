@@ -1,4 +1,4 @@
-// SIGEA — Schéma Prisma principal
+// PÉGASE — Schéma Prisma principal
 
 generator client {
   provider      = "prisma-client-js"
@@ -67,7 +67,7 @@ enum StatutVol {
 }
 
 /// Étapes du circuit d'une liste. L'ordre métier est porté par
-/// ETAPE_LISTE_SEQUENCE (@sigea/shared-types), PAS par cette déclaration.
+/// ETAPE_LISTE_SEQUENCE (@pegase/shared-types), PAS par cette déclaration.
 enum EtapeListe {
   SEC_ADJ_AIR
   ADJ_AIR

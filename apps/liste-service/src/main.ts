@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
-import { configurerOpenApi } from '@sigea/shared-openapi';
+import { configurerOpenApi } from '@pegase/shared-openapi';
 import { ListeServiceModule } from './liste-service.module';
 import { json } from 'express';
 
@@ -14,7 +14,7 @@ async function bootstrap(): Promise<void> {
   app.setGlobalPrefix('api');
 
   configurerOpenApi(app, {
-    titre: 'SIGEA — Service Listes',
+    titre: 'PÉGASE — Service Listes',
     description:
       "Potentialités, listes hiérarchisées et d'attente, circuit de validation " +
       'SEC_ADJ_AIR → ADJ_AIR → COMRMIA → COMBASE → COMBORD.',
@@ -24,6 +24,6 @@ async function bootstrap(): Promise<void> {
   
   app.use(json({ limit: '12mb' }));
   await app.listen(port);
-  logger.log(`Liste Service SIGEA running on port ${port}`);
+  logger.log(`Liste Service PÉGASE running on port ${port}`);
 }
 bootstrap();

@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConsigneCemaaController, ConsigneMageController } from './consigne.controller';
 import { ConsigneService } from './consigne.service';
-import { SharedDatabaseModule } from '@sigea/shared-database';
-import { SharedCryptoModule } from '@sigea/shared-crypto';
+import { SharedDatabaseModule } from '@pegase/shared-database';
+import { SharedCryptoModule } from '@pegase/shared-crypto';
 
 /**
  * Un service, deux contrôleurs — un par autorité centrale.

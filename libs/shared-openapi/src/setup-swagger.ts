@@ -8,7 +8,7 @@ import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule, OpenAPIObject } from '@nestjs/swagger';
 
 export interface OptionsOpenApi {
-  /** Titre affiché, ex. « SIGEA — Service Validation ». */
+  /** Titre affiché, ex. « PÉGASE — Service Validation ». */
   titre: string;
   description: string;
   version?: string;
@@ -33,7 +33,7 @@ export function configurerOpenApi(app: INestApplication, opts: OptionsOpenApi): 
     .setTitle(opts.titre)
     .setDescription(
       `${opts.description}\n\n` +
-        "**Diffusion restreinte.** Cette documentation décrit une API du système SIGEA " +
+        "**Diffusion restreinte.** Cette documentation décrit une API du système PÉGASE " +
         "(Forces Aériennes Camerounaises). Elle n'a pas vocation à être exposée hors du " +
         'réseau de la Défense.',
     )

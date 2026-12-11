@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Script d'installation développement complet SIGEA
+# Script d'installation développement complet PÉGASE
 set -euo pipefail
 
 echo "╔══════════════════════════════════════════════════════╗"
-echo "║        SIGEA — Installation environnement DEV        ║"
+echo "║        PÉGASE — Installation environnement DEV        ║"
 echo "╚══════════════════════════════════════════════════════╝"
 
 # 1. Vérifications prérequis
@@ -45,7 +45,7 @@ npx prisma migrate dev --schema=prisma/schema.prisma --name init
 # 7. Application RLS
 echo "🔒 Application des politiques RLS PostgreSQL..."
 docker compose -f docker/docker-compose.yml exec -T postgres \
-  psql -U sigea_app -d sigea -f /dev/stdin < prisma/rls.sql || echo "⚠️  RLS — à appliquer manuellement si erreur"
+  psql -U pegase_app -d pegase -f /dev/stdin < prisma/rls.sql || echo "⚠️  RLS — à appliquer manuellement si erreur"
 
 # 8. Seed
 echo "🌱 Initialisation des données de test..."
@@ -58,5 +58,5 @@ echo "╠═══════════════════════�
 echo "║  Démarrer les services : npm run dev                 ║"
 echo "║  Prisma Studio        : npm run db:studio           ║"
 echo "║  RabbitMQ UI          : http://localhost:15672       ║"
-echo "║                        (sigea / RABBIT_PASSWORD)     ║"
+echo "║                        (pegase / RABBIT_PASSWORD)     ║"
 echo "╚══════════════════════════════════════════════════════╝"

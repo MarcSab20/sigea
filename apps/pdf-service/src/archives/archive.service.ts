@@ -11,10 +11,10 @@
 import {
   Injectable, Logger, NotFoundException, ForbiddenException, OnModuleInit,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, StatutManifeste, rolesEffectifs, estAutoriteCentrale,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import { PdfService } from '../pdf/pdf.service';
 import { ManifesteDataService } from '../pdf/manifeste-data.service';
 import * as fs from 'fs/promises';
@@ -54,7 +54,7 @@ export class ArchiveService implements OnModuleInit {
    * un document. On échoue tôt.
    */
   async onModuleInit(): Promise<void> {
-    this.racine = process.env.ARCHIVE_ROOT ?? '/var/lib/sigvea/archives';
+    this.racine = process.env.ARCHIVE_ROOT ?? '/var/lib/pegase/archives';
     try {
       await fs.mkdir(this.racine, { recursive: true });
       // Écriture réelle : `mkdir` réussit sur un montage en lecture seule si le

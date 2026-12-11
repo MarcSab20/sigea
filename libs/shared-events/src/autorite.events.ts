@@ -11,7 +11,7 @@
 // moitié des messages. Des clés distinctes gardent cette porte ouverte sans
 // rien coûter aujourd'hui.
 
-import { AutoriteCentrale } from '@sigea/shared-types';
+import { AutoriteCentrale } from '@pegase/shared-types';
 
 export const CEMAA_EVENTS = {
   CONSIGNE_CREATED: 'cemaa.consigne_created',

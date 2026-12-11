@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'crypto';
-import { EncryptedPayload } from '@sigea/shared-types';
+import { EncryptedPayload } from '@pegase/shared-types';
 
 @Injectable()
 export class CemaaCryptoService {

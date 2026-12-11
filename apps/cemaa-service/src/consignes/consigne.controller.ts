@@ -15,9 +15,9 @@
 import {
   Controller, Post, Patch, Get, Body, Param, UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { RoleUtilisateur, JwtPayload, AutoriteCentrale } from '@sigea/shared-types';
-import { Audit } from '@sigea/shared-audit';
+import { JwtAuthGuard, RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { RoleUtilisateur, JwtPayload, AutoriteCentrale } from '@pegase/shared-types';
+import { Audit } from '@pegase/shared-audit';
 import { ConsigneService } from './consigne.service';
 import {
   CreateConsigneDto, UpdateConsigneDto, ConfirmerConsigneDto,

@@ -19,8 +19,8 @@ import {
   Controller, Get, Post, Patch, Delete, Body, Param, Query,
   UseGuards, ParseUUIDPipe,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles } from '@sigea/shared-auth';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles } from '@pegase/shared-auth';
+import { RoleUtilisateur } from '@pegase/shared-types';
 import { EscadronsService, EscadronVue } from './escadrons.service';
 import { CreateEscadronDto, UpdateEscadronDto } from './dto/escadrons.dto';
 

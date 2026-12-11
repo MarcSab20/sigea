@@ -5,8 +5,8 @@ import {
 import { AuthGuard } from '@nestjs/passport';
 import { Response } from 'express';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
-import { RolesGuard, Roles, CurrentUser } from '@sigea/shared-auth';
-import { RoleUtilisateur, JwtPayload } from '@sigea/shared-types';
+import { RolesGuard, Roles, CurrentUser } from '@pegase/shared-auth';
+import { RoleUtilisateur, JwtPayload } from '@pegase/shared-types';
 import { ArchiveService } from './archive.service';
 
 @ApiTags('Archives')
@@ -44,7 +44,7 @@ export class ArchiveController {
   /**
    * Téléchargement.
    *
-   * L'en-tête `X-SIGVEA-Archive` distingue l'original de la régénération de
+   * L'en-tête `X-PEGASE-Archive` distingue l'original de la régénération de
    * secours. Il est indispensable : un PDF régénéré est visuellement identique
    * mais n'est PAS la pièce archivée. Sans ce signal, l'IHM présenterait une
    * reconstitution comme une pièce d'origine — et personne ne saurait jamais
@@ -63,8 +63,8 @@ export class ArchiveController {
       'Content-Type': 'application/pdf',
       'Content-Disposition': `attachment; filename="${r.fichier}"`,
       'Content-Length': r.taille.toString(),
-      'X-SIGVEA-Archive': r.secours ? 'REGENERE' : 'ORIGINAL',
-      ...(r.motif ? { 'X-SIGVEA-Archive-Motif': encodeURIComponent(r.motif) } : {}),
+      'X-PEGASE-Archive': r.secours ? 'REGENERE' : 'ORIGINAL',
+      ...(r.motif ? { 'X-PEGASE-Archive-Motif': encodeURIComponent(r.motif) } : {}),
       // Document sensible : ni cache disque, ni mise en cache proxy.
       'Cache-Control': 'no-store, no-cache, must-revalidate, private',
       'Pragma': 'no-cache',

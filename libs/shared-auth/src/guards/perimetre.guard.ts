@@ -18,7 +18,7 @@ import {
 import {
   JwtPayload, Rmia, RoleUtilisateur,
   Perimetre, perimetreEffectif, rmiasCouvertes, rolesEffectifs, estAutoriteCentrale,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 type RequeteHttp = {
   user?:    JwtPayload;

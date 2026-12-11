@@ -1,7 +1,7 @@
 import {
   IsString, IsUUID, IsEnum, IsOptional, IsDateString, MinLength, MaxLength,
 } from 'class-validator';
-import { RoleUtilisateur, TypeMouvement } from '@sigea/shared-types';
+import { RoleUtilisateur, TypeMouvement } from '@pegase/shared-types';
 
 export class CreateInterimDto {
   /** Titulaire empêché dont les attributions sont déléguées. */

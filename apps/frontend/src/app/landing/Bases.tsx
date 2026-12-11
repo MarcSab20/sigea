@@ -66,7 +66,7 @@ export default function SectionBases(): React.ReactElement {
       <TitreSection
         sur="Implantation"
         titre="Les bases aériennes desservies"
-        sous="SIGEA cloisonne les données par base : un utilisateur ne voit que les vols au départ, à l'arrivée ou en escale sur la sienne. Le cloisonnement est appliqué côté serveur, en base, et non par masquage d'écran."
+        sous="PÉGASE cloisonne les données par base : un utilisateur ne voit que les vols au départ, à l'arrivée ou en escale sur la sienne. Le cloisonnement est appliqué côté serveur, en base, et non par masquage d'écran."
       />
 
       <div ref={ref} className={`lp-map ${vu ? 'is-in' : ''}`} style={{ marginTop: 52 }}>
@@ -86,12 +86,12 @@ export default function SectionBases(): React.ReactElement {
           >
             <defs>
               <linearGradient id="lpTerre" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="rgba(45,106,79,.16)" />
-                <stop offset="100%" stopColor="rgba(45,106,79,.05)" />
+                <stop offset="0%"   stopColor="rgba(30,39,97,.16)" />
+                <stop offset="100%" stopColor="rgba(30,39,97,.05)" />
               </linearGradient>
               <linearGradient id="lpTerreOn" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="rgba(45,106,79,.38)" />
-                <stop offset="100%" stopColor="rgba(45,106,79,.20)" />
+                <stop offset="0%"   stopColor="rgba(30,39,97,.38)" />
+                <stop offset="100%" stopColor="rgba(30,39,97,.20)" />
               </linearGradient>
             </defs>
 

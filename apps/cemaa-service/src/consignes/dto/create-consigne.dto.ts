@@ -1,5 +1,5 @@
 import { IsUUID, IsEnum, IsOptional, IsString, IsNumber, Min, MaxLength } from 'class-validator';
-import { TypeConsigne, StatutConsigne } from '@sigea/shared-types';
+import { TypeConsigne, StatutConsigne } from '@pegase/shared-types';
 
 export class CreateConsigneDto {
   @IsUUID() vol_id!: string;

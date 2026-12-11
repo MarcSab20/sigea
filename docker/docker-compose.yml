@@ -1,4 +1,4 @@
-# SIGEA — Docker Compose Développement
+# PÉGASE — Docker Compose Développement
 # Usage : docker compose -f docker/docker-compose.yml up -d
 
 services:
@@ -6,11 +6,11 @@ services:
   # ── Infrastructure ────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: sigea_postgres
+    container_name: pegase_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB:       sigea
-      POSTGRES_USER:     sigea_app
+      POSTGRES_DB:       pegase
+      POSTGRES_USER:     pegase_app
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=fr_FR.UTF-8"
     volumes:
@@ -19,14 +19,14 @@ services:
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sigea_app -d sigea"]
+      test: ["CMD-SHELL", "pg_isready -U pegase_app -d pegase"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: sigea_redis
+    container_name: pegase_redis
     restart: unless-stopped
     command: >
       redis-server
@@ -46,10 +46,10 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management-alpine
-    container_name: sigea_rabbitmq
+    container_name: pegase_rabbitmq
     restart: unless-stopped
     environment:
-      RABBITMQ_DEFAULT_USER: sigea
+      RABBITMQ_DEFAULT_USER: pegase
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
       RABBITMQ_DEFAULT_VHOST: /
     volumes:
@@ -70,16 +70,16 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: gateway
-    container_name: sigea_gateway
+    container_name: pegase_gateway
     restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
       PORT: 3000
       NODE_ENV: development
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
       AUTH_SERVICE_URL: http://auth-service:3001
       REFERENTIEL_SERVICE_URL: http://referentiel-service:3002
@@ -100,14 +100,14 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: auth-service
-    container_name: sigea_auth
+    container_name: pegase_auth
     restart: unless-stopped
     ports:
       - "3001:3001"
     environment:
       PORT: 3001
       NODE_ENV: development
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY}
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
@@ -124,11 +124,11 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: referentiel-service
-    container_name: sigea_referentiel
+    container_name: pegase_referentiel
     ports: ["3002:3002"]
     environment:
       PORT: 3002
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
     depends_on:
@@ -141,13 +141,13 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: vol-service
-    container_name: sigea_vol
+    container_name: pegase_vol
     ports: ["3003:3003"]
     environment:
       PORT: 3003
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
     depends_on:
       postgres: { condition: service_healthy }
@@ -158,13 +158,13 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: manifeste-service
-    container_name: sigea_manifeste
+    container_name: pegase_manifeste
     ports: ["3004:3004"]
     environment:
       PORT: 3004
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       CEMAA_ENCRYPTION_KEY: ${CEMAA_ENCRYPTION_KEY}
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
     depends_on:
@@ -177,16 +177,16 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: liste-service
-    container_name: sigea_liste
+    container_name: pegase_liste
     ports: ["3009:3009"]
     environment:
       PORT: 3009
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
       PIECES_ROOT: /data/pieces
     volumes:
-      - sigea_pieces:/data/pieces
+      - pegase_pieces:/data/pieces
     depends_on:
       postgres: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
@@ -197,13 +197,13 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: cemaa-service
-    container_name: sigea_cemaa
+    container_name: pegase_cemaa
     ports: ["3006:3006"]
     environment:
       PORT: 3006
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       CEMAA_ENCRYPTION_KEY: ${CEMAA_ENCRYPTION_KEY}
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
     depends_on:
@@ -215,12 +215,12 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: notification-service
-    container_name: sigea_notification
+    container_name: pegase_notification
     ports: ["3007:3007"]
     environment:
       PORT: 3007
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
       SMS_OPERATEUR_URL: ""
@@ -236,18 +236,18 @@ services:
       dockerfile: docker/Dockerfile.service
       args:
         SERVICE: pdf-service
-    container_name: sigea_pdf
+    container_name: pegase_pdf
     ports: ["3008:3008"]
     environment:
       PORT: 3008
-      DATABASE_URL: postgresql://sigea_app:${DB_PASSWORD}@postgres:5432/sigea
-      RABBITMQ_URL: amqp://sigea:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      DATABASE_URL: postgresql://pegase_app:${DB_PASSWORD}@postgres:5432/pegase
+      RABBITMQ_URL: amqp://pegase:${RABBITMQ_PASSWORD}@rabbitmq:5672
       CEMAA_ENCRYPTION_KEY: ${CEMAA_ENCRYPTION_KEY}
       NUMERO_CONTROLE_KEY: "${NUMERO_CONTROLE_KEY}"
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
-      ARCHIVE_ROOT: /var/lib/sigvea/archives
+      ARCHIVE_ROOT: /var/lib/pegase/archives
     volumes:
-      - archives:/var/lib/sigvea/archives
+      - archives:/var/lib/pegase/archives
     depends_on:
       postgres:  { condition: service_healthy }
       rabbitmq:  { condition: service_healthy }
@@ -256,7 +256,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.frontend
-    container_name: sigea_frontend
+    container_name: pegase_frontend
     ports: ["5173:80"]
     environment:
       VITE_API_URL: http://localhost:3000/api
@@ -269,4 +269,4 @@ volumes:
   redisdata:  { driver: local }
   rabbitmqdata: { driver: local }
   archives:     { driver: local }
-  sigea_pieces:  {driver: local}
+  pegase_pieces:  {driver: local}

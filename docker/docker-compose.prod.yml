@@ -1,4 +1,4 @@
-# SIGEA — Docker Compose Production
+# PÉGASE — Docker Compose Production
 # Déploiement sur intranet FAC — TLS PKI interne requis
 include:
   - docker-compose.yml

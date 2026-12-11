@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import { OtpService } from '../otp/otp.service';
 import { SecurityService } from '../security/security.service';
 

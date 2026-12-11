@@ -7,9 +7,9 @@
 import {
   Controller, Get, Post, Param, UseGuards, ParseUUIDPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
-import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard } from '@sigea/shared-auth';
-import { Audit } from '@sigea/shared-audit';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { JwtAuthGuard, RolesGuard, Roles, PerimetreGuard } from '@pegase/shared-auth';
+import { Audit } from '@pegase/shared-audit';
+import { RoleUtilisateur } from '@pegase/shared-types';
 import { MessagerieService } from './messagerie.service';
 
 @Controller('messagerie')

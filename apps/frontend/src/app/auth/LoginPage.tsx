@@ -2,17 +2,22 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/auth.store';
 import { api } from '@/lib/api';
+import Embleme from '@/components/Embleme';
+import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
 
 type Step = 'FIRST_USE' | 'CREDENTIALS' | 'MFA_SETUP' | 'BACKUP_CODES' | 'MFA_VERIFY';
 
+// Charte PÉGASE (styles.css, bloc #login). Les noms `anthracite*` et `green*`
+// sont conservés pour limiter le différentiel : ils portent désormais le
+// texte PÉGASE et le marine, couleur d'action.
 const C = {
-  bg: '#F8F6F2', card: '#ffffff',
-  anthracite: '#2b2f33', anthraciteSub: '#4b5157', anthraciteDim: '#7c828a',
-  green: '#1f6e3d', greenBg: '#e3f1e8', greenBorder: '#9cc7ad',
-  red: '#9b1c1c', redBg: '#fbe9e9', redBorder: '#e2a3a3',
-  border: '#d9d4cc', input: '#fbfaf7',
-  mono: "'Source Code Pro', monospace",
-  display: "'Rajdhani', 'Arial Narrow', sans-serif",
+  bg: '#F4F6F9', card: '#ffffff',
+  anthracite: '#1C2430', anthraciteSub: '#55606E', anthraciteDim: '#8A94A1',
+  green: '#1E2761', greenBg: '#E8EDF8', greenBorder: '#CADCFC',
+  red: '#B3261E', redBg: '#FCE8E6', redBorder: '#EBA8A2',
+  border: '#B8C1CC', input: '#ffffff',
+  mono: "Consolas, 'Lucida Console', 'Courier New', monospace",
+  display: "Verdana, Arial, sans-serif",
 };
 
 const PWD_MIN = 14;
@@ -46,8 +51,9 @@ function OtpInput({ value, onChange, disabled }: {
           style={{
             width: 48, height: 56, textAlign: 'center', fontSize: 22, fontWeight: 700,
             fontFamily: C.mono, background: d ? C.greenBg : C.input,
-            border: `2px solid ${d ? C.greenBorder : C.border}`, borderRadius: 6,
-            color: C.anthracite, outline: 'none',
+            border: `2px solid ${d ? C.green : C.border}`, borderRadius: 8,
+            color: C.anthracite, outline: 'none', fontStyle: 'normal',
+            transition: 'border-color 140ms ease, background-color 140ms ease',
           }} />
       ))}
     </div>
@@ -161,24 +167,26 @@ export default function LoginPage(): React.ReactElement {
   );
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center',
-      justifyContent: 'center', padding: 20, fontFamily: "'Inter', sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap');
-        *{box-sizing:border-box}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}`}</style>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      padding: 20, background: 'radial-gradient(circle at 50% 35%, #2A3678 0%, #141A42 70%)' }}>
 
-      <div style={{ width: '100%', maxWidth: 460 }}>
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ width: 60, height: 60, background: C.anthracite, borderRadius: 12,
-            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 28,
-            color: '#fff', marginBottom: 14 }}>✈</div>
-          <div style={{ fontSize: 26, fontWeight: 700, color: C.anthracite, fontFamily: C.display,
-            letterSpacing: '0.12em' }}>SIGEA</div>
-          <div style={{ fontSize: 10, color: C.anthraciteDim, letterSpacing: '0.24em',
-            textTransform: 'uppercase', marginTop: 4 }}>Accès compartimenté — FAC</div>
+      <div style={{ width: 'min(460px, 100%)', background: C.card, borderRadius: 16,
+        padding: '30px 32px 26px', boxShadow: '0 20px 60px rgba(0,0,0,.35)',
+        animation: 'pgBoite 360ms cubic-bezier(0.23, 1, 0.32, 1) both' }}>
+
+        <div style={{ textAlign: 'center', marginBottom: 22 }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><Embleme taille={104} /></div>
+          <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: 'normal',
+            letterSpacing: 7, fontSize: 30, color: '#1E2761', margin: '10px 0 2px' }}>PÉGASE</div>
+          <div style={{ fontSize: 12, color: C.anthraciteSub, marginBottom: 4 }}>
+            Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales
+          </div>
+          <div style={{ fontSize: 11, color: C.anthraciteDim, letterSpacing: 1,
+            textTransform: 'uppercase', fontStyle: 'normal' }}>Armée de l’Air · Diffusion restreinte</div>
         </div>
 
-        <div style={{ background: C.card, borderRadius: 10, padding: '30px 34px',
-          border: `1px solid ${C.border}`, boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
+        <div key={step} style={{ animation: 'pgPage 220ms cubic-bezier(0.23, 1, 0.32, 1) both',
+          borderTop: '1px solid #D9DEE5', paddingTop: 20 }}>
 
           {step === 'FIRST_USE' && (
             <>
@@ -212,7 +220,7 @@ export default function LoginPage(): React.ReactElement {
                   background: C.green, border: `1px solid ${C.green}`, borderRadius: 8,
                   color: '#ffffff', fontSize: 15, fontWeight: 700, cursor: 'pointer',
                   letterSpacing: '0.01em',
-                  boxShadow: '0 2px 8px rgba(31,110,61,0.22)' }}>
+                  boxShadow: '0 4px 14px rgba(30,39,97,0.22)' }}>
                 Non, ce n'est pas ma première connexion
               </button>
 
@@ -252,17 +260,20 @@ export default function LoginPage(): React.ReactElement {
               </div>
               <label style={lbl}>Identifiant</label>
               <input value={login} onChange={e => setLogin(e.target.value)} autoFocus
-                placeholder="nom.prenom.base" style={inp} />
+                placeholder="nom.prenom.base" className="pg-champ" style={inp} />
               <div style={{ height: 14 }} />
               <label style={lbl}>Mot de passe {firstConnection && <span style={{ color: C.anthraciteDim }}>(14 car. min.)</span>}</label>
               <div style={{ position: 'relative' }}>
                 <input value={password} onChange={e => setPassword(e.target.value)}
                   type={showPwd ? 'text' : 'password'} placeholder="••••••••••••••"
                   onKeyDown={e => e.key === 'Enter' && handleLogin()}
-                  style={{ ...inp, paddingRight: 42 }} />
-                <button onClick={() => setShowPwd(v => !v)} style={{ position: 'absolute', right: 10,
-                  top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none',
-                  cursor: 'pointer', fontSize: 15 }}>{showPwd ? '🙈' : '👁'}</button>
+                  className="pg-champ" style={{ ...inp, paddingRight: 42 }} />
+                <button type="button" onClick={() => setShowPwd(v => !v)}
+                  aria-label={showPwd ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)',
+                  background: 'none', border: 'none', cursor: 'pointer', color: C.anthraciteSub,
+                  display: 'flex', padding: 4 }}>
+                  {showPwd ? <EyeOff size={17} aria-hidden /> : <Eye size={17} aria-hidden />}</button>
               </div>
               <div style={{ height: 18 }} />
               {errBox}
@@ -276,7 +287,7 @@ export default function LoginPage(): React.ReactElement {
 
           {step === 'MFA_SETUP' && mfaSetup && (
             <>
-              <div style={{ fontSize: 16, fontWeight: 700, color: C.anthracite, marginBottom: 4 }}>🔐 Configuration MFA</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: C.anthracite, marginBottom: 4 }}>Configuration de la double authentification</div>
               <div style={{ fontSize: 12, color: C.anthraciteDim, marginBottom: 16 }}>Codes renouvelés toutes les 60 secondes</div>
               <div style={{ padding: '10px 12px', background: C.greenBg, border: `1px solid ${C.greenBorder}`,
                 borderRadius: 8, fontSize: 11, color: C.green, marginBottom: 16, lineHeight: 1.6 }}>
@@ -337,7 +348,7 @@ export default function LoginPage(): React.ReactElement {
           {step === 'MFA_VERIFY' && (
             <>
               <div style={{ textAlign: 'center', marginBottom: 20 }}>
-                <div style={{ fontSize: 34, marginBottom: 8 }}>🔒</div>
+                <LockKeyhole size={30} color="#1E2761" strokeWidth={1.6} aria-hidden style={{ marginBottom: 8 }} />
                 <div style={{ fontSize: 16, fontWeight: 700, color: C.anthracite }}>Vérification MFA</div>
                 <div style={{ fontSize: 12, color: C.anthraciteDim, marginTop: 4 }}>
                   {useBackup ? 'Saisissez un code de secours' : 'Code à 6 chiffres (valide 60 s)'}
@@ -347,7 +358,7 @@ export default function LoginPage(): React.ReactElement {
                 <OtpInput value={otpCode} onChange={setOtpCode} disabled={loading} />
               ) : (
                 <input value={backupInput} onChange={e => setBackupInput(e.target.value.toUpperCase())}
-                  placeholder="XXXXX-XXXXX-XXXXX-XXXXX" style={{ ...inp, textAlign: 'center',
+                  placeholder="XXXXX-XXXXX-XXXXX-XXXXX" className="pg-champ" style={{ ...inp, textAlign: 'center',
                     fontFamily: C.mono, letterSpacing: '0.1em' }} />
               )}
               <div style={{ height: 16 }} />
@@ -365,8 +376,8 @@ export default function LoginPage(): React.ReactElement {
             </>
           )}
         </div>
-        <div style={{ textAlign: 'center', marginTop: 18, fontSize: 10, color: C.anthraciteDim }}>
-          SIGEA v1.0 · FAC/DSIC · Journalisation immuable SHA-256
+        <div style={{ textAlign: 'center', marginTop: 16, fontSize: 10.5, color: C.anthraciteDim }}>
+          PÉGASE v1.0 · FAC/DSIC · Journalisation immuable SHA-256
         </div>
       </div>
     </div>
@@ -375,13 +386,15 @@ export default function LoginPage(): React.ReactElement {
   // styles inline réutilisés
 }
 
-const lbl: React.CSSProperties = { display: 'block', fontSize: 11, fontWeight: 600,
-  color: '#4b5157', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' };
-const inp: React.CSSProperties = { width: '100%', padding: '11px 14px', background: '#fbfaf7',
-  border: '1px solid #d9d4cc', borderRadius: 8, color: '#2b2f33', fontSize: 14,
-  fontFamily: "'Source Code Pro', monospace", outline: 'none' };
-const btn = (disabled: boolean): React.CSSProperties => ({ width: '100%', padding: '13px',
-  background: disabled ? '#b9b3a8' : '#1f6e3d', border: 'none', borderRadius: 8, color: '#fff',
-  fontSize: 14, fontWeight: 700, cursor: disabled ? 'not-allowed' : 'pointer', letterSpacing: '0.04em' });
+const lbl: React.CSSProperties = { display: 'block', textAlign: 'left', fontSize: 12,
+  color: '#55606E', marginBottom: 4 };
+// `pg-champ` (globals.css) porte la bordure de focus marine.
+const inp: React.CSSProperties = { width: '100%', padding: '9px 11px', background: '#fff',
+  border: '1px solid #B8C1CC', borderRadius: 8, color: '#1C2430', fontSize: 14,
+  outline: 'none' };
+const btn = (disabled: boolean): React.CSSProperties => ({ width: '100%', padding: '11px',
+  background: disabled ? '#B8C1CC' : '#1E2761', border: 'none', borderRadius: 8, color: '#fff',
+  fontSize: 15, fontWeight: 700, cursor: disabled ? 'not-allowed' : 'pointer',
+  transition: 'background-color 140ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1)' });
 const linkBtn: React.CSSProperties = { width: '100%', padding: '10px', marginTop: 10,
-  background: 'transparent', border: 'none', color: '#7c828a', fontSize: 13, cursor: 'pointer' };
+  background: 'transparent', border: 'none', color: '#55606E', fontSize: 13, cursor: 'pointer' };

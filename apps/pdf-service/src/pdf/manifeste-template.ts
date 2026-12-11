@@ -20,7 +20,7 @@
 // filtrage est fait par ManifesteDataService, en amont, pour qu'aucun gabarit
 // ne puisse l'oublier.
 
-import { MentionVisa, LIBELLE_MENTION } from '@sigea/shared-types';
+import { MentionVisa, LIBELLE_MENTION } from '@pegase/shared-types';
 
 // ─── Contrat d'entrée ──────────────────────────────────────────────────────
 // Volontairement défensif : le gabarit ne suppose jamais qu'une relation est
@@ -396,7 +396,7 @@ export function renderManifesteHtml(data: ManifesteRenderData, watermark = ''): 
     <header>
       <div class="rep">RÉPUBLIQUE DU CAMEROUN — FORCES ARMÉES CAMEROUNAISES</div>
       <h1>Manifeste d'embarquement</h1>
-      <div class="sub">Système Intégré de Gestion des Escales Aériennes — SIGEA</div>
+      <div class="sub">Planification, Embarquement, Gestion de l’Aérotransport et Suivi des Escales — PÉGASE</div>
     </header>
 
     ${bandeauImposition(data)}
@@ -441,7 +441,7 @@ export function renderManifesteHtml(data: ManifesteRenderData, watermark = ''): 
     ${cartoucheAuthenticite(data.authenticite)}
 
     <footer>
-      <span>SIGEA — ${esc(data.statut === 'DEFINITIF'
+      <span>PÉGASE — ${esc(data.statut === 'DEFINITIF'
         ? 'Manifeste définitif'
         : 'Manifeste émis, en attente du visa du commandant de bord')}</span>
       <span>Version ${esc(data.version)} — généré le ${esc(fmtDate(new Date()))}</span>

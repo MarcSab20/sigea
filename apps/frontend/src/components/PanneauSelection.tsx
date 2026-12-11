@@ -24,7 +24,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Search, UserPlus, Loader2, X } from 'lucide-react';
-import type { Priorite } from '@sigea/shared-types';
+import type { Priorite } from '@pegase/shared-types';
 import { useSelectionner } from '@/hooks/useListes';
 import { usePotentialites } from '@/hooks/useListes';
 import type { Potentialite } from '@/services/potentialite.service';

@@ -11,7 +11,7 @@
 // n'est exposée.
 
 import { Injectable, Logger } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   ContenuListe, canoniserListe, empreinteListe, VERSION_FORMAT_LISTE,
 } from './liste-empreinte';

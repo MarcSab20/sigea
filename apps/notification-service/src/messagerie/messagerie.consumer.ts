@@ -15,8 +15,8 @@
 
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import * as amqp from 'amqplib';
-import { LISTE_EVENTS } from '@sigea/shared-events';
-import { SIGEA_EXCHANGE, MESSAGERIE_QUEUE } from '@sigea/shared-messaging';
+import { LISTE_EVENTS } from '@pegase/shared-events';
+import { PEGASE_EXCHANGE, MESSAGERIE_QUEUE } from '@pegase/shared-messaging';
 import { MessagerieService } from './messagerie.service';
 
 interface ArreteeEvent {
@@ -28,7 +28,7 @@ interface ArreteeEvent {
 @Injectable()
 export class MessagerieConsumer implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(MessagerieConsumer.name);
-  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://sigea:sigea@localhost:5672';
+  private readonly url = process.env.RABBITMQ_URL ?? 'amqp://pegase:pegase@localhost:5672';
 
   private connection?: amqp.ChannelModel;
   private channel?: amqp.Channel;
@@ -68,9 +68,9 @@ export class MessagerieConsumer implements OnModuleInit, OnModuleDestroy {
       const channel = await connection.createChannel();
       this.channel = channel;
 
-      await channel.assertExchange(SIGEA_EXCHANGE, 'topic', { durable: true });
+      await channel.assertExchange(PEGASE_EXCHANGE, 'topic', { durable: true });
       await channel.assertQueue(MESSAGERIE_QUEUE, { durable: true });
-      await channel.bindQueue(MESSAGERIE_QUEUE, SIGEA_EXCHANGE, LISTE_EVENTS.LISTE_ARRETEE);
+      await channel.bindQueue(MESSAGERIE_QUEUE, PEGASE_EXCHANGE, LISTE_EVENTS.LISTE_ARRETEE);
       await channel.prefetch(1);
 
       await channel.consume(MESSAGERIE_QUEUE, (msg) => {

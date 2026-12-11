@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { SharedDatabaseModule } from '@sigea/shared-database';
+import { SharedDatabaseModule } from '@pegase/shared-database';
 import { ArchiveController } from './archive.controller';
 import { ArchiveService } from './archive.service';
 import { ArchiveConsumer } from './archive-consumer.service';

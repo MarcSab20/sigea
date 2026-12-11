@@ -3,8 +3,8 @@ import {
   Controller, Get, Patch, Param, UseGuards, ParseUUIDPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
-import { CurrentUser } from '@sigea/shared-auth';
-import { JwtPayload } from '@sigea/shared-types';
+import { CurrentUser } from '@pegase/shared-auth';
+import { JwtPayload } from '@pegase/shared-types';
 import { NotificationService } from './notification.service';
 
 @Controller('notifications')

@@ -2,7 +2,7 @@
 
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import * as puppeteer from 'puppeteer';
-import { NiveauConfidentialite } from '@sigea/shared-types';
+import { NiveauConfidentialite } from '@pegase/shared-types';
 import { renderManifesteHtml, ManifesteRenderData } from './manifeste-template';
 import { renderListeHtml, ListeRenderData } from './liste-template';
 

@@ -24,7 +24,7 @@
 // requête exécutée dans la MÊME transaction, donc sur la même connexion.
 //
 // ── À lire avant d'activer RLS ──
-// Le cloisonnement effectif de SIGEA est aujourd'hui APPLICATIF : PerimetreGuard
+// Le cloisonnement effectif de PÉGASE est aujourd'hui APPLICATIF : PerimetreGuard
 // pour les routes, clauses `where` dans chaque service. Il est complet et
 // testé. RLS en est un second rempart, pas un remplacement — il protège contre
 // une requête applicative mal écrite, pas contre une habilitation mal pensée.

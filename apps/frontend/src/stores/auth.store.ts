@@ -53,6 +53,21 @@ interface AuthState {
   logout:         () => void;
 }
 
+// Transition SIGEA → PÉGASE : reprise de la session persistée sous l'ancien
+// nom, pour que le renommage ne déconnecte personne. À retirer une fois tous
+// les postes passés par cette version.
+try {
+  const ancienne = localStorage.getItem('sigea-auth');
+  if (ancienne) {
+    // La nouvelle clé peut déjà exister mais VIDE (profil nul, écrit par une
+    // page chargée entre-temps) : elle ne doit pas masquer une session réelle.
+    let nouvelleVide = true;
+    try { nouvelleVide = !JSON.parse(localStorage.getItem('pegase-auth') ?? 'null')?.state?.user; } catch { /* illisible : on remplace */ }
+    if (nouvelleVide) localStorage.setItem('pegase-auth', ancienne);
+    localStorage.removeItem('sigea-auth');
+  }
+} catch { /* stockage indisponible (navigation privée stricte) : sans effet */ }
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
@@ -66,7 +81,7 @@ export const useAuthStore = create<AuthState>()(
       logout: () => set({ accessToken: null, user: null }),
     }),
     {
-      name: 'sigea-auth',
+      name: 'pegase-auth',
       partialize: (state) => ({ user: state.user }),
     },
   ),

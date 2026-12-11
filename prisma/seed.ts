@@ -126,7 +126,7 @@ function comptesRmia(rmia: Rmia): CompteSeed[] {
 
 const COMPTES_CENTRAUX: CompteSeed[] = [
   {
-    login: 'admin.sigea', role: RoleUtilisateur.admin, base_id: 'BA101', rmia: null,
+    login: 'admin.pegase', role: RoleUtilisateur.admin, base_id: 'BA101', rmia: null,
     nom: 'Admin', prenom: 'Système', grade: 'Colonel',
   },
   {
@@ -182,7 +182,7 @@ const COMPTES_BASE: CompteSeed[] = [
 ];
 
 async function main(): Promise<void> {
-  console.log('Seed SIGEA — modèle « directive ministérielle »');
+  console.log('Seed PÉGASE — modèle « directive ministérielle »');
 
   // ── Contrôle de cohérence région ⇄ RMIA, AVANT toute écriture ──
   //

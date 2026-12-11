@@ -1,16 +1,307 @@
+/* ===========================================================================
+   PÉGASE — Feuille globale de l'application
+   ---------------------------------------------------------------------------
+   Charte reprise de styles.css (PÉGASE) : marine #1E2761, or #F5D06F, ambre
+   #F2A900, fonds gris bleuté. Corps en Verdana italique, mot-symbole en
+   Georgia espacé. Polices système uniquement : aucune requête vers un service
+   de polices, le poste fonctionne sur réseau isolé.
+
+   Les variables --pg-* doublent les jetons de src/lib/theme.ts pour les
+   feuilles CSS (vitrine, administration, carte).
+   =========================================================================== */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-primary:   #1d4ed8;
-  --color-danger:    #dc2626;
-  --color-warning:   #d97706;
-  --color-success:   #16a34a;
-  --color-cemaa:     #7c3aed;
+  --pg-navy:     #1E2761;
+  --pg-navy-2:   #2A3678;
+  --pg-navy-3:   #2F3D8F;
+  --pg-navy-deep:#141A42;
+  --pg-ice:      #CADCFC;
+  --pg-gold:     #F5D06F;
+  --pg-amber:    #F2A900;
+  --pg-amber-bg: #FFF4D6;
+  --pg-bg:       #F4F6F9;
+  --pg-card:     #FFFFFF;
+  --pg-line:     #D9DEE5;
+  --pg-line-s:   #B8C1CC;
+  --pg-tx:       #1C2430;
+  --pg-tx2:      #55606E;
+  --pg-tx3:      #8A94A1;
+  --pg-ok:       #2E7D4F;
+  --pg-ok-bg:    #E3F2E8;
+  --pg-bad:      #B3261E;
+  --pg-bad-bg:   #FCE8E6;
+  --pg-warn:     #8A5A00;
+  --pg-info-bg:  #E8EDF8;
+
+  --pg-sans:  Verdana, Arial, sans-serif;
+  --pg-serif: Georgia, 'Times New Roman', serif;
+  --pg-mono:  Consolas, 'Lucida Console', 'Courier New', monospace;
+
+  /* Mouvement — une seule courbe de sortie, trois durées. Tout ce qui bouge
+     dans l'application s'y réfère : les écrans gardent un rythme commun. */
+  --pg-out:     cubic-bezier(0.23, 1, 0.32, 1);
+  --pg-in-out:  cubic-bezier(0.77, 0, 0.175, 1);
+  --pg-t-court: 140ms;
+  --pg-t-moyen: 220ms;
+  --pg-t-long:  360ms;
+
+  /* Compatibilité : variables de l'ancien thème encore lues ici ou là. */
+  --color-primary: var(--pg-navy);
+  --color-danger:  var(--pg-bad);
+  --color-warning: var(--pg-amber);
+  --color-success: var(--pg-ok);
+  --color-cemaa:   var(--pg-bad);
 }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  @apply bg-gray-50 text-gray-900;
+@layer base {
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--pg-sans);
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--pg-tx);
+    background: var(--pg-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Réinitialisation de la coque applicative. `:where` ramène la spécificité
+     à zéro : les classes utilitaires et les styles en ligne gardent la main,
+     exactement comme le sélecteur universel qu'elle remplace. */
+  :where(.pg-shell) *, :where(.pg-shell) *::before, :where(.pg-shell) *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+  :where(.pg-shell) a { text-decoration: none; color: inherit; }
+  button, select, input, textarea { font: inherit; color-scheme: light; }
+
+  /* Les codes, empreintes et compteurs restent droits : l'italique gêne la
+     lecture caractère par caractère. */
+  code, kbd, samp, pre, .font-mono { font-style: normal; }
+
+  :focus-visible {
+    outline: 2px solid var(--pg-amber);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection { background: var(--pg-ice); color: var(--pg-navy); }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--pg-line-s); border-radius: 4px; border: 2px solid var(--pg-bg); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--pg-tx3); }
+}
+
+/* ───────────────────────────── Animations communes ─────────────────────────
+   Uniquement transform et opacity : composées par le GPU, sans recalcul de
+   mise en page ni repeinte. Les noms historiques (fadeIn, spin, pulse) sont
+   conservés, des écrans les appellent en style en ligne. */
+
+@keyframes fadeIn { from { opacity: 0; transform: translate3d(0, 4px, 0); } to { opacity: 1; transform: none; } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes pulse  { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes pgPage { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+@keyframes pgBoite {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ───────────────────────────── Coque applicative ───────────────────────── */
+
+.pg-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--pg-bg); }
+
+/* Bandeau marine (header PÉGASE) */
+.pg-bandeau {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 16px; background: var(--pg-navy); color: #fff;
+}
+.pg-marque { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pg-marque svg { width: 38px; height: 38px; display: block; flex: none; }
+.pg-wordmark {
+  font-family: var(--pg-serif); font-style: normal; font-weight: normal;
+  letter-spacing: 3px; font-size: 17px; color: var(--pg-gold); line-height: 1.1;
+}
+.pg-developpe { font-size: 10.5px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-tag {
+  font-size: 10.5px; font-weight: bold; font-style: normal; letter-spacing: .3px;
+  background: var(--pg-amber); color: var(--pg-navy); padding: 3px 8px; border-radius: 4px;
+  white-space: nowrap;
+}
+.pg-horloge {
+  font-size: 13px; font-weight: bold; font-variant-numeric: tabular-nums;
+  letter-spacing: .3px; color: var(--pg-gold); margin-left: 6px; white-space: nowrap;
+}
+.pg-esp { flex: 1; }
+.pg-qui {
+  font-size: 12.5px; background: rgba(255, 255, 255, .12); padding: 4px 10px; border-radius: 6px;
+  white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis;
+}
+.pg-bandeau-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+  transition: background-color var(--pg-t-court) ease, border-color var(--pg-t-court) ease,
+              color var(--pg-t-court) ease;
+}
+.pg-bandeau-btn:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+.pg-bandeau-btn[aria-pressed='true'] { background: var(--pg-amber); color: var(--pg-navy); border-color: var(--pg-amber); }
+.pg-menu-btn { display: none; }
+
+.pg-corps { display: flex; flex: 1; min-height: 0; }
+
+/* Navigation latérale */
+.pg-nav {
+  width: 250px; flex: none; background: var(--pg-card); border-right: 1px solid var(--pg-line);
+  padding: 10px 0; position: sticky; top: 56px; align-self: flex-start;
+  height: calc(100vh - 56px); overflow-y: auto; overscroll-behavior: contain;
+  transition: width var(--pg-t-moyen) var(--pg-out);
+}
+.pg-nav[data-replie='1'] { width: 58px; }
+.pg-nav h4 {
+  margin: 12px 16px 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--pg-tx3); font-style: normal; font-weight: bold; white-space: nowrap;
+}
+.pg-nav[data-replie='1'] h4 { visibility: hidden; height: 0; margin: 6px 0; }
+.pg-nav a {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 7px 16px; color: var(--pg-tx); font-size: 13px; white-space: nowrap;
+  border-left: 3px solid transparent;
+  transition: background-color var(--pg-t-court) ease, color var(--pg-t-court) ease,
+              border-color var(--pg-t-court) ease;
+}
+.pg-nav a svg { flex: none; color: var(--pg-tx2); transition: color var(--pg-t-court) ease; }
+.pg-nav a:hover { background: var(--pg-bg); }
+.pg-nav a[aria-current='page'] {
+  background: var(--pg-info-bg); border-left-color: var(--pg-navy); color: var(--pg-navy); font-weight: bold;
+}
+.pg-nav a[aria-current='page'] svg { color: var(--pg-navy); }
+/* Les deux espaces d'autorité se distinguent au premier coup d'œil. */
+.pg-nav a[data-espace='cemaa'][aria-current='page'] { background: var(--pg-bad-bg); border-left-color: var(--pg-bad); color: var(--pg-bad); }
+.pg-nav a[data-espace='cemaa'][aria-current='page'] svg { color: var(--pg-bad); }
+.pg-nav a[data-espace='mage'][aria-current='page'] { background: var(--pg-amber-bg); border-left-color: var(--pg-amber); color: var(--pg-warn); }
+.pg-nav a[data-espace='mage'][aria-current='page'] svg { color: var(--pg-warn); }
+.pg-nav[data-replie='1'] a { padding-inline: 18px; }
+.pg-nav[data-replie='1'] .pg-nav-libelle { opacity: 0; }
+.pg-nav-libelle { transition: opacity var(--pg-t-court) ease; }
+.pg-nav-pied { border-top: 1px solid var(--pg-line); margin-top: 10px; padding: 10px 12px 4px; }
+.pg-replier {
+  display: flex; align-items: center; justify-content: center; width: 100%; gap: 6px;
+  padding: 6px; border: 1px solid var(--pg-line); border-radius: 6px; background: var(--pg-card);
+  color: var(--pg-tx2); font-size: 11.5px; cursor: pointer;
+  transition: background-color var(--pg-t-court) ease;
+}
+.pg-replier:hover { background: var(--pg-bg); }
+.pg-replier svg { transition: transform var(--pg-t-moyen) var(--pg-out); }
+.pg-nav[data-replie='1'] .pg-replier svg { transform: rotate(180deg); }
+
+.pg-principal { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pg-page { flex: 1; padding: 16px 22px 40px; animation: pgPage var(--pg-t-moyen) var(--pg-out) both; }
+.pg-pied {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 9px 22px; border-top: 1px solid var(--pg-line); background: var(--pg-card);
+  font-size: 10.5px; color: var(--pg-tx3);
+}
+
+.pg-voile { display: none; }
+
+@media (max-width: 900px) {
+  .pg-developpe, .pg-horloge { display: none; }
+  .pg-menu-btn { display: inline-flex; }
+  .pg-nav {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 80; height: 100vh; width: 260px;
+    transform: translate3d(-100%, 0, 0); transition: transform var(--pg-t-long) var(--pg-out);
+    box-shadow: 0 0 40px rgba(20, 26, 66, .28);
+  }
+  .pg-nav[data-replie='1'] { width: 260px; }
+  .pg-nav[data-replie='1'] h4 { visibility: visible; height: auto; margin: 12px 16px 4px; }
+  .pg-nav[data-replie='1'] .pg-nav-libelle { opacity: 1; }
+  .pg-nav[data-ouverte='1'] { transform: none; }
+  .pg-voile {
+    display: block; position: fixed; inset: 0; z-index: 70; background: rgba(20, 26, 66, .42);
+    opacity: 0; pointer-events: none; transition: opacity var(--pg-t-long) var(--pg-out);
+  }
+  .pg-voile[data-on='1'] { opacity: 1; pointer-events: auto; }
+  .pg-nav-pied .pg-replier { display: none; }
+  .pg-page { padding: 14px 14px 32px; }
+}
+
+/* Téléphone : le bandeau tient sur une ligne — emblème, mot-symbole, menu,
+   déconnexion. L'identité reste lisible dans « Mon profil ». */
+@media (max-width: 600px) {
+  .pg-bandeau { flex-wrap: nowrap; padding: 8px 10px; }
+  .pg-tag, .pg-qui { display: none; }
+  .pg-bandeau-btn .pg-libelle-btn { display: none; }
+  .pg-nav { top: 0; }
+}
+
+/* Titres d'écran : marine, comme le h2 de PÉGASE. Spécificité (0,1,1) : elle
+   prend le pas sur `text-slate-900` des écrans écrits en classes Tailwind. */
+.pg-page h1 { color: var(--pg-navy); }
+
+/* ───────────────────────────── Composants PÉGASE ───────────────────────── */
+
+.pg-card { background: var(--pg-card); border: 1px solid var(--pg-line); border-radius: 10px; padding: 14px 16px; }
+.pg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 12.5px; padding: 7px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--pg-line-s); background: #fff; color: var(--pg-tx);
+  transition: background-color var(--pg-t-court) ease, border-color var(--pg-t-court) ease,
+              transform var(--pg-t-court) var(--pg-out), opacity var(--pg-t-court) ease;
+}
+.pg-btn:hover:not(:disabled) { background: var(--pg-bg); }
+.pg-btn:active:not(:disabled) { transform: scale(.98); }
+.pg-btn:disabled { cursor: not-allowed; opacity: .55; }
+.pg-btn--p { background: var(--pg-navy); border-color: var(--pg-navy); color: #fff; }
+.pg-btn--p:hover:not(:disabled) { background: var(--pg-navy-3); }
+.pg-btn--danger { background: var(--pg-bad); border-color: var(--pg-bad); color: #fff; }
+.pg-btn--danger:hover:not(:disabled) { background: #9C2019; }
+.pg-btn--lien { border-color: transparent; background: transparent; color: var(--pg-tx2); }
+.pg-btn--lien:hover:not(:disabled) { background: transparent; color: var(--pg-navy); }
+
+.pg-champ {
+  width: 100%; font-size: 14px; padding: 9px 11px; border: 1px solid var(--pg-line-s); border-radius: 8px;
+  background: #fff; color: var(--pg-tx); outline: none;
+  transition: border-color var(--pg-t-court) ease, box-shadow var(--pg-t-court) ease;
+}
+.pg-champ:focus { border-color: var(--pg-navy); box-shadow: 0 0 0 3px rgba(30, 39, 97, .14); }
+
+/* Retour de survol des boutons écrits en style en ligne dans les écrans.
+   Remplace l'ancien `filter: brightness()` global, qui forçait une repeinte
+   de chaque bouton survolé : ici, un voile en pseudo-élément, en opacité. */
+.pg-shell button:not(.pg-btn):not(.pg-bandeau-btn):not(.pg-replier) { position: relative; }
+.pg-shell button:not(.pg-btn):not(.pg-bandeau-btn):not(.pg-replier):not(:disabled)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: rgba(20, 26, 66, .07); opacity: 0; transition: opacity var(--pg-t-court) ease;
+}
+.pg-shell button:not(.pg-btn):not(.pg-bandeau-btn):not(.pg-replier):not(:disabled):hover::after { opacity: 1; }
+
+.row-hover { transition: background-color var(--pg-t-court) ease; }
+.row-hover:hover { background: var(--pg-bg) !important; cursor: pointer; }
+
+/* ───────────────────────────── Mouvement réduit ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Onglet masqué : on fige les boucles infinies (radar, flux, pulsations).
+   Classe posée par main.tsx sur visibilitychange. */
+html.pg-masque *, html.pg-masque *::before, html.pg-masque *::after { animation-play-state: paused !important; }
+
+@media print {
+  .pg-bandeau, .pg-nav, .pg-pied, .pg-voile { display: none !important; }
+  .pg-page { padding: 0; animation: none; }
+  body { background: #fff; }
 }

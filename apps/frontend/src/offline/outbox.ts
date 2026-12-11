@@ -25,7 +25,7 @@
 
 import { api } from '@/lib/api';
 
-const BASE = 'sigea-offline';
+const BASE = 'pegase-offline';
 const MAGASIN = 'outbox';
 const VERSION = 1;
 
@@ -90,10 +90,84 @@ function ouvrir(): Promise<IDBDatabase> {
   });
 }
 
+// ─── Transition SIGEA → PÉGASE ─────────────────────────────────────────────
+//
+// La file s'appelait « sigea-offline ». Un poste d'escale peut avoir des
+// saisies non synchronisées au moment de la mise à jour : les abandonner en
+// changeant de nom serait une perte de données silencieuse. On les recopie
+// donc une fois dans la nouvelle base, puis on supprime l'ancienne.
+//
+// Ouvrir une base inexistante la crée (onupgradeneeded, oldVersion 0) : on
+// annule alors la transaction de création, ce qui laisse le navigateur propre.
+
+const ANCIENNE_BASE = 'sigea-offline';
+let reprise: Promise<void> | null = null;
+
+function reprendreAncienneBase(): Promise<void> {
+  if (reprise) return reprise;
+  reprise = new Promise<void>((resolve) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = indexedDB.open(ANCIENNE_BASE);
+    } catch {
+      resolve();
+      return;
+    }
+    let absente = false;
+    req.onupgradeneeded = (e) => {
+      if ((e as IDBVersionChangeEvent).oldVersion === 0) {
+        absente = true;
+        req.transaction?.abort();
+      }
+    };
+    req.onerror = () => {
+      if (absente) indexedDB.deleteDatabase(ANCIENNE_BASE);
+      resolve();
+    };
+    req.onblocked = () => resolve();
+    req.onsuccess = () => {
+      const ancienne = req.result;
+      if (!ancienne.objectStoreNames.contains(MAGASIN)) {
+        ancienne.close();
+        indexedDB.deleteDatabase(ANCIENNE_BASE);
+        resolve();
+        return;
+      }
+      const lecture = ancienne.transaction(MAGASIN, 'readonly').objectStore(MAGASIN).getAll();
+      lecture.onerror = () => { ancienne.close(); resolve(); };
+      lecture.onsuccess = async () => {
+        const ops = lecture.result as OperationEnAttente[];
+        ancienne.close();
+        try {
+          if (ops.length) {
+            const db = await ouvrir();
+            await new Promise<void>((ok, ko) => {
+              const tx = db.transaction(MAGASIN, 'readwrite');
+              const store = tx.objectStore(MAGASIN);
+              // put et non add : rejouer la reprise après une interruption ne
+              // doit pas échouer sur une clé déjà recopiée.
+              for (const op of ops) store.put(op);
+              tx.oncomplete = () => { db.close(); ok(); };
+              tx.onerror = () => { db.close(); ko(tx.error); };
+            });
+          }
+          // Suppression seulement après recopie réussie.
+          indexedDB.deleteDatabase(ANCIENNE_BASE);
+        } catch {
+          // On garde l'ancienne base : nouvelle tentative au prochain chargement.
+        }
+        resolve();
+      };
+    };
+  });
+  return reprise;
+}
+
 async function transaction<T>(
   mode: IDBTransactionMode,
   fn: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
+  await reprendreAncienneBase();
   const db = await ouvrir();
   return new Promise<T>((resolve, reject) => {
     const tx = db.transaction(MAGASIN, mode);
@@ -126,7 +200,7 @@ export async function empiler(
     tentatives: 0,
   };
   await transaction('readwrite', (s) => s.add(entree));
-  window.dispatchEvent(new CustomEvent('sigea:outbox'));
+  window.dispatchEvent(new CustomEvent('pegase:outbox'));
   return entree.id;
 }
 
@@ -147,7 +221,7 @@ export async function etat(): Promise<EtatSynchronisation> {
 export async function purgerEchecs(): Promise<number> {
   const echecs = (await lister()).filter((o) => o.tentatives >= MAX_TENTATIVES);
   for (const o of echecs) await transaction('readwrite', (s) => s.delete(o.id));
-  window.dispatchEvent(new CustomEvent('sigea:outbox'));
+  window.dispatchEvent(new CustomEvent('pegase:outbox'));
   return echecs.length;
 }
 
@@ -189,7 +263,7 @@ async function resoudreIdentifiant(id_local: string, id_reel: string): Promise<v
 export async function synchroniser(): Promise<{ envoyees: number; echecs: number }> {
   if (enCours || !estEnLigne()) return { envoyees: 0, echecs: 0 };
   enCours = true;
-  window.dispatchEvent(new CustomEvent('sigea:outbox'));
+  window.dispatchEvent(new CustomEvent('pegase:outbox'));
 
   let envoyees = 0;
   let echecs = 0;
@@ -252,7 +326,7 @@ export async function synchroniser(): Promise<{ envoyees: number; echecs: number
     }
   } finally {
     enCours = false;
-    window.dispatchEvent(new CustomEvent('sigea:outbox'));
+    window.dispatchEvent(new CustomEvent('pegase:outbox'));
   }
 
   return { envoyees, echecs };
@@ -275,7 +349,7 @@ export function activerSynchronisationAuto(
 
   window.addEventListener('online', auRetour);
   window.addEventListener('offline', surOutbox);
-  window.addEventListener('sigea:outbox', surOutbox);
+  window.addEventListener('pegase:outbox', surOutbox);
 
   // Filet : l'évènement `online` ne se déclenche pas si le lien se rétablit
   // sans que le navigateur change d'état — portail captif, réseau instable.
@@ -286,7 +360,7 @@ export function activerSynchronisationAuto(
   return () => {
     window.removeEventListener('online', auRetour);
     window.removeEventListener('offline', surOutbox);
-    window.removeEventListener('sigea:outbox', surOutbox);
+    window.removeEventListener('pegase:outbox', surOutbox);
     window.clearInterval(minuteur);
   };
 }

@@ -68,7 +68,7 @@ export default function ArchivesPage(): React.ReactElement {
    * Téléchargement en blob plutôt qu'en lien direct.
    *
    * Deux raisons : le jeton JWT voyage dans un en-tête et non dans l'URL — un
-   * <a href> ne le porterait pas ; et l'en-tête X-SIGVEA-Archive doit être lu
+   * <a href> ne le porterait pas ; et l'en-tête X-PEGASE-Archive doit être lu
    * pour avertir l'utilisateur qu'il reçoit une régénération.
    */
   const telecharger = async (a: ArchiveItem): Promise<void> => {
@@ -78,9 +78,9 @@ export default function ArchivesPage(): React.ReactElement {
         responseType: 'blob',
       });
 
-      const type = reponse.headers['x-sigvea-archive'];
+      const type = reponse.headers['x-pegase-archive'];
       if (type === 'REGENERE') {
-        const motif = reponse.headers['x-sigvea-archive-motif'];
+        const motif = reponse.headers['x-pegase-archive-motif'];
         toast.warning(
           'Document RÉGÉNÉRÉ, et non l\'archive d\'origine.' +
           (motif ? ` ${decodeURIComponent(motif)}` : '') +
@@ -116,7 +116,7 @@ export default function ArchivesPage(): React.ReactElement {
     <div>
       {/* En-tête */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ fontFamily: T.display, fontSize: 24, fontWeight: 700 }}>Archivé</div>
+        <div style={{ fontFamily: T.display, fontSize: 21, fontWeight: 700, color: T.navy }}>Archives</div>
         <div style={{ fontSize: 13, color: T.textSub, marginTop: 4, lineHeight: 1.6 }}>
           Manifestes dont le circuit est clos. Le document est figé au moment de
           la dernière signature et n&apos;est plus modifiable.
@@ -134,7 +134,7 @@ export default function ArchivesPage(): React.ReactElement {
             border: `1px solid ${T.border}`, borderRadius: 7, fontSize: 13,
             fontFamily: T.mono, color: T.text, outline: 'none' }} />
         <button onClick={() => { setRecherche(q); setPage(1); }}
-          style={{ padding: '10px 20px', background: T.green, color: '#fff', border: 'none',
+          style={{ padding: '10px 20px', background: T.navy, color: '#fff', border: 'none',
             borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
           Rechercher
         </button>

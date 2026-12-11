@@ -1,6 +1,6 @@
 // apps/liste-service/src/circuit/circuit.module.ts
 import { Module } from '@nestjs/common';
-import { IntegrityModule } from '@sigea/shared-integrity';
+import { IntegrityModule } from '@pegase/shared-integrity';
 import { CircuitController } from './circuit.controller';
 import { ListeStateMachine } from './liste-state-machine';
 import { DelegationController } from './delegation.controller';

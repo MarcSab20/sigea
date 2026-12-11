@@ -1,8 +1,8 @@
 /* ===========================================================================
-   SIGEA — Vitrine publique · feuille de style dédiée
+   PÉGASE — Vitrine publique · feuille de style dédiée
    ---------------------------------------------------------------------------
-   Direction artistique : « Le bureau d'ordre ».
-   Fond blanc cassé parchemin, repris du thème applicatif (theme.ts). Les
+   Direction artistique : « Le bureau d'ordre », habillé de la charte PÉGASE.
+   Bandeau marine et or, fonds gris bleuté repris de l'application. Les
    documents montent au blanc pur et se détachent par l'ombre portée et le
    filet, non par le contraste de valeur : du papier sur un sous-main.
 
@@ -16,49 +16,57 @@
 
 .lp-root,
 .lp-modale {
-  /* ── Surfaces, de la plus soutenue à la plus claire ─────────────────────
+  /* ── Surfaces — charte PÉGASE (styles.css) ──────────────────────────────
      Les noms `--ink-*` désignent l'échelle de fond, du plus appuyé au plus
      lumineux. Ils sont conservés pour ne pas casser les composants. */
-  --ink-900: #F4F1EC;   /* fond de page — blanc cassé parchemin (theme.ts) */
-  --ink-850: #FAF8F5;   /* bandes alternées, cartes */
+  --ink-900: #F4F6F9;   /* --bg PÉGASE */
+  --ink-850: #FAFBFC;   /* bandes alternées, cartes */
   --ink-800: #FFFFFF;   /* survol de carte */
-  --ink-700: #EDE9E1;
-  --ink-600: #E3DED3;
-  --line:    #DDD7CC;
-  --line-hi: #C2B9A8;
+  --ink-700: #EEF0F3;
+  --ink-600: #E1E5EB;
+  --line:    #D9DEE5;   /* --line */
+  --line-hi: #B8C1CC;   /* --line-s */
 
   /* ── Papier ────────────────────────────────────────────────────────────── */
   --paper:    #FFFFFF;
-  --paper-2:  #F4F1EC;
-  --paper-3:  #DDD7CC;
+  --paper-2:  #EEF0F3;
+  --paper-3:  #D9DEE5;
 
   /* ── Textes ────────────────────────────────────────────────────────────
-     Contrastes sur #F4F1EC : --fg ≈ 15:1, --fg-sub ≈ 8:1, --fg-dim ≈ 4,6:1
+     Contrastes sur #F4F6F9 : --fg ≈ 14:1, --fg-sub ≈ 6,2:1, --fg-dim ≈ 4,6:1
      (libellés secondaires uniquement, jamais le corps de texte). */
-  --fg:      #1A1A1A;
-  --fg-sub:  #4A4540;
-  --fg-dim:  #75705F;
-  --fg-mute: #A29A8B;
+  --fg:      #1C2430;
+  --fg-sub:  #55606E;
+  --fg-dim:  #6B7583;
+  --fg-mute: #8A94A1;
 
-  /* ── Accents ───────────────────────────────────────────────────────────── */
-  --green:      #2D6A4F;
-  --green-deep: #1F4D39;
-  --green-dim:  rgba(45, 106, 79, 0.10);
-  --green-line: rgba(45, 106, 79, 0.30);
+  /* ── Accents ───────────────────────────────────────────────────────────
+     `--green*` est l'accent principal historique de la vitrine : il porte
+     désormais le marine PÉGASE. Le vert de conformité reste `--ok`. */
+  --green:      #1E2761;
+  --green-deep: #141A42;
+  --green-dim:  rgba(30, 39, 97, 0.08);
+  --green-line: rgba(30, 39, 97, 0.26);
 
-  --amber:    #92400E;
-  --bordeaux: #8B1A1A;
-  --blue:     #1E3A5F;
+  --navy:     #1E2761;
+  --navy-2:   #2A3678;
+  --gold:     #F5D06F;
+  --or:       #F2A900;
+  --or-bg:    #FFF4D6;
+  --ok:       #2E7D4F;
+  --amber:    #8A5A00;
+  --bordeaux: #B3261E;
+  --blue:     #1E2761;
 
-  /* ── Typographies — trois rôles, et la distinction porte du sens ────────
-       display → signalétique (piste, fuselage, panneaux)
-       body    → ce qu'un humain a rédigé
+  /* ── Typographies — polices système (réseau isolé) ─────────────────────
+       display → titres et chiffres : Georgia, comme le mot-symbole
+       body    → Verdana italique, corps PÉGASE
        data    → ce que la machine atteste (empreintes, codes, horodatages) */
-  --f-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --f-body:    'Inter', system-ui, 'Segoe UI', sans-serif;
-  --f-data:    'IBM Plex Mono', 'Source Code Pro', ui-monospace, monospace;
+  --f-display: Georgia, 'Times New Roman', serif;
+  --f-body:    Verdana, Arial, sans-serif;
+  --f-data:    Consolas, 'Lucida Console', 'Courier New', monospace;
 
-  /* ── Courbes (issues de la bibliothèque de référence, non improvisées) ─── */
+  /* ── Courbes ───────────────────────────────────────────────────────────── */
   --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
@@ -71,6 +79,7 @@
   background: var(--ink-900);
   color: var(--fg);
   font-family: var(--f-body);
+  font-style: italic;
   min-height: 100vh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -132,7 +141,7 @@
   position: absolute; top: -34vh; right: -22vw;
   width: 96vh; height: 96vh; border-radius: 50%;
   background: conic-gradient(from 0deg,
-    rgba(45, 106, 79, .085) 0deg, rgba(45, 106, 79, .025) 26deg,
+    rgba(30,39,97, .085) 0deg, rgba(30,39,97, .025) 26deg,
     transparent 62deg, transparent 360deg);
   animation: lpSweep 11s linear infinite;
   will-change: transform;
@@ -142,7 +151,7 @@
 .lp-lamp {
   position: absolute; top: -18%; left: 50%;
   width: 120vw; height: 74vh; transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(45,106,79,.07) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, rgba(30,39,97,.07) 0%, transparent 62%);
 }
 
 .lp-trace { stroke-dasharray: 4 7; animation: lpTrace 14s linear infinite; }
@@ -154,33 +163,43 @@
 
 .lp-header {
   position: sticky; top: 0; z-index: 60;
-  border-bottom: 1px solid transparent;
-  transition: background .28s var(--ease-out), border-color .28s var(--ease-out);
+  background: var(--navy); color: #fff;
 }
-.lp-header.is-stuck {
-  background: rgba(244, 241, 236, .84);
-  backdrop-filter: saturate(150%) blur(14px);
-  -webkit-backdrop-filter: saturate(150%) blur(14px);
-  border-bottom-color: var(--line);
+/* Ombre portée seulement une fois décollé. Elle est sur un pseudo-élément en
+   opacité : animer `box-shadow` directement repeindrait le bandeau entier. Le
+   flou d'arrière-plan de la version précédente, recalculé à chaque frame de
+   défilement, a disparu avec le passage à un bandeau opaque. */
+.lp-header::after {
+  content: ''; position: absolute; inset: auto 0 -14px 0; height: 14px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 26, 66, .22), transparent);
+  opacity: 0; transition: opacity .28s var(--ease-out);
 }
+.lp-header.is-stuck::after { opacity: 1; }
 .lp-header__in {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; height: 72px;
+  gap: 20px; height: 64px;
+}
+.lp-wordmark {
+  display: block; font-family: var(--f-display); font-style: normal; font-weight: normal;
+  font-size: 19px; letter-spacing: 4px; line-height: 1; color: var(--gold);
+}
+.lp-tag {
+  font-size: 10.5px; font-weight: bold; font-style: normal; letter-spacing: .3px;
+  background: var(--or); color: var(--navy); padding: 3px 8px; border-radius: 4px; white-space: nowrap;
 }
 
 .lp-nav { display: flex; gap: 4px; }
 .lp-nav a {
-  position: relative; padding: 8px 13px;
-  font-family: var(--f-display); font-size: 15px; font-weight: 600;
-  letter-spacing: .07em; text-transform: uppercase;
-  color: var(--fg-sub); transition: color .2s ease;
+  position: relative; padding: 8px 12px;
+  font-size: 12.5px; letter-spacing: .02em;
+  color: rgba(255, 255, 255, .8); transition: color .2s ease;
 }
 .lp-nav a::after {
-  content: ''; position: absolute; left: 13px; right: 13px; bottom: 2px; height: 1.5px;
-  background: var(--green); transform: scaleX(0); transform-origin: left;
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
+  background: var(--or); transform: scaleX(0); transform-origin: left;
   transition: transform .26s var(--ease-out);
 }
-.lp-nav a:hover { color: var(--fg); }
+.lp-nav a:hover { color: #fff; }
 .lp-nav a:hover::after { transform: scaleX(1); }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -189,22 +208,29 @@
 
 .lp-btn {
   display: inline-flex; align-items: center; gap: 9px;
-  padding: 13px 24px; border-radius: 3px;
-  font-family: var(--f-display); font-size: 16px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  padding: 12px 22px; border-radius: 6px;
+  font-family: var(--f-body); font-style: normal; font-size: 14px; font-weight: bold;
+  letter-spacing: .02em; white-space: nowrap;
   transition: transform .16s var(--ease-out), background-color .2s ease,
               box-shadow .2s ease, border-color .2s ease;
 }
 .lp-btn svg { transition: transform .26s var(--ease-out); }
-.lp-btn--primary { background: var(--green); color: var(--ink-900); }
-.lp-btn--ghost   { border: 1px solid var(--line-hi); color: var(--fg-sub); }
-.lp-btn--paper   { background: var(--fg); color: var(--ink-900); }
+.lp-btn--primary { background: var(--navy); color: #fff; }
+/* `.lp-root a { color: inherit }` est plus spécifique qu'une classe seule :
+   sans cette reprise, le libellé d'un bouton-lien hérite du marine du texte. */
+.lp-root a.lp-btn--primary { color: #fff; }
+.lp-root a.lp-btn--or, .lp-root a.lp-btn--paper { color: var(--navy); }
+.lp-btn--ghost   { border: 1px solid var(--line-hi); color: var(--fg-sub); background: #fff; }
+.lp-btn--paper   { background: var(--or); color: var(--navy); }
+/* Sur le bandeau marine : l'ambre de la mention de diffusion. */
+.lp-btn--or      { background: var(--or); color: var(--navy); }
 .lp-btn:active { transform: scale(.975); }
 
 @media (hover: hover) and (pointer: fine) {
   .lp-btn--primary:hover { box-shadow: 0 0 0 5px var(--green-dim); }
   .lp-btn--ghost:hover   { border-color: var(--green-line); color: var(--fg); }
-  .lp-btn--paper:hover   { box-shadow: 0 0 0 5px rgba(26,26,26,.10); }
+  .lp-btn--paper:hover   { box-shadow: 0 0 0 5px rgba(242,169,0,.22); }
+  .lp-btn--or:hover      { box-shadow: 0 0 0 4px rgba(242,169,0,.28); }
   .lp-btn:hover svg      { transform: translateX(4px); }
 }
 
@@ -217,24 +243,25 @@
   font-family: var(--f-data); font-size: 11px; font-weight: 500;
   letter-spacing: .18em; text-transform: uppercase; color: var(--green);
 }
-.lp-eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--green); opacity: .6; }
+.lp-eyebrow { font-style: normal; }
+.lp-eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--or); }
 
 .lp-h1 {
-  font-family: var(--f-display); font-size: clamp(42px, 6.6vw, 76px);
-  font-weight: 600; line-height: .96; letter-spacing: -.005em; text-transform: uppercase;
+  font-family: var(--f-display); font-style: normal; font-size: clamp(38px, 5.4vw, 64px);
+  font-weight: normal; line-height: 1.06; letter-spacing: -.01em; color: var(--navy);
 }
 .lp-h2 {
-  font-family: var(--f-display); font-size: clamp(32px, 4.4vw, 50px);
-  font-weight: 600; line-height: 1.02; letter-spacing: .005em; text-transform: uppercase;
+  font-family: var(--f-display); font-style: normal; font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: normal; line-height: 1.12; letter-spacing: -.005em; color: var(--navy);
 }
 .lp-h3 {
-  font-family: var(--f-display); font-size: 21px; font-weight: 600;
-  letter-spacing: .04em; text-transform: uppercase;
+  font-family: var(--f-display); font-style: normal; font-size: 19px; font-weight: bold;
+  letter-spacing: .01em; color: var(--navy);
 }
 .lp-lead  { font-size: 16.5px; line-height: 1.68; color: var(--fg-sub); }
 .lp-body  { font-size: 14.5px; line-height: 1.72; color: var(--fg-sub); }
 .lp-small { font-size: 12.5px; line-height: 1.62; color: var(--fg-dim); }
-.lp-data  { font-family: var(--f-data); font-size: 12px; letter-spacing: .06em; }
+.lp-data  { font-family: var(--f-data); font-style: normal; font-size: 12px; letter-spacing: .06em; }
 
 /* Levée de rideau, une seule fois au chargement. */
 .lp-curtain { display: block; overflow: hidden; }
@@ -258,22 +285,22 @@
   position: absolute; inset: 14px 10px -10px 10px;
   border-radius: 3px;
   background: linear-gradient(180deg, var(--ink-700), var(--ink-600));
-  box-shadow: inset 0 2px 8px rgba(26,26,26,.10);
+  box-shadow: inset 0 2px 8px rgba(20,26,66,.10);
   z-index: 0;
 }
 
 .lp-doc {
   position: relative; z-index: 1;
-  background: var(--paper); color: #1A1A1A;
+  background: var(--paper); color: #1C2430;
   border: 1px solid var(--line); border-radius: 2px;
   padding: 32px 32px 36px;
-  box-shadow: 0 22px 48px -20px rgba(26,26,26,.26), 0 3px 10px rgba(26,26,26,.05);
+  box-shadow: 0 22px 48px -20px rgba(20,26,66,.26), 0 3px 10px rgba(20,26,66,.05);
   transform-origin: 20% 120%;
   animation: lpFeuilleEntre .70s var(--ease-out) both;
 }
 .lp-doc::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, rgba(26,26,26,.028) 0%, transparent 42%);
+  background: linear-gradient(105deg, rgba(20,26,66,.028) 0%, transparent 42%);
 }
 
 /* Remontée du sous-main. */
@@ -296,13 +323,13 @@
 
 .lp-doc__head {
   display: flex; align-items: baseline; justify-content: space-between;
-  gap: 12px; padding-bottom: 13px; border-bottom: 1.5px solid #1A1A1A;
+  gap: 12px; padding-bottom: 13px; border-bottom: 1.5px solid #1C2430;
 }
 .lp-doc__title {
   font-family: var(--f-display); font-size: 22px; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase;
 }
-.lp-doc__ref { font-family: var(--f-data); font-size: 11px; color: #6B655C; }
+.lp-doc__ref { font-family: var(--f-data); font-size: 11px; color: #6B7583; }
 
 .lp-doc__row {
   display: flex; align-items: center; gap: 12px; padding: 10px 0;
@@ -310,7 +337,7 @@
 }
 .lp-doc__k {
   font-family: var(--f-data); font-size: 10.5px; letter-spacing: .1em;
-  text-transform: uppercase; color: #8A857A; min-width: 118px;
+  text-transform: uppercase; color: #8A94A1; min-width: 118px;
 }
 .lp-doc__v { font-weight: 600; }
 
@@ -340,7 +367,7 @@
   margin-top: 20px; padding: 13px 15px; min-height: 52px;
   background: var(--paper-2); border-left: 3px solid var(--green-deep); border-radius: 2px;
   font-family: var(--f-data); font-size: 11.5px; line-height: 1.55;
-  color: #3E3A34; word-break: break-all;
+  color: #353F4D; word-break: break-all;
 }
 .lp-caret {
   display: inline-block; width: 7px; height: 12px; margin-left: 2px; vertical-align: -1px;
@@ -350,7 +377,7 @@
 
 .lp-scan {
   position: absolute; left: 0; right: 0; height: 34%; border-radius: 2px;
-  background: linear-gradient(180deg, transparent, rgba(45,106,79,.10), transparent);
+  background: linear-gradient(180deg, transparent, rgba(30,39,97,.10), transparent);
   animation: lpScan 5.5s var(--ease-in-out) infinite; pointer-events: none;
 }
 @keyframes lpScan {
@@ -360,11 +387,11 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   7 · BANDEAU DÉFILANT — rail vert
+   7 · BANDEAU DÉFILANT — rail marine
    ═══════════════════════════════════════════════════════════════════════ */
 
 .lp-rail {
-  background: var(--green);
+  background: var(--navy);
   border-top: 1px solid var(--green-deep); border-bottom: 1px solid var(--green-deep);
   overflow: hidden; padding: 14px 0;
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
@@ -379,7 +406,7 @@
   font-family: var(--f-data); font-size: 12px; letter-spacing: .12em;
   color: rgba(255, 255, 255, .72); white-space: nowrap;
 }
-.lp-rail__item b { color: #FFFFFF; font-weight: 600; }
+.lp-rail__item b { color: var(--gold); font-weight: 600; }
 .lp-rail__sep { color: rgba(255, 255, 255, .34); }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -392,9 +419,12 @@
 }
 .lp-cards > .lp-reveal { display: flex; }
 
-.lp-card {
+/* `.lp-root .lp-card` et non `.lp-card` : la carte est un <button>, et la
+   remise à zéro `.lp-root button { background: none }` l'emportait, laissant
+   voir le gris de la grille au travers. */
+.lp-root .lp-card {
   position: relative; width: 100%; display: block;
-  background: var(--ink-850); padding: 30px 26px 30px;
+  background: #fff; padding: 30px 26px 30px;
   transition: background .3s var(--ease-out); overflow: hidden;
 }
 .lp-card::after {
@@ -425,7 +455,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lp-card:hover               { background: var(--ink-800); }
+  .lp-root .lp-card:hover      { background: var(--ink-850); }
   .lp-card:hover::after        { transform: scaleX(1); }
   .lp-card:hover .lp-card__ico { transform: translateY(-3px); border-color: var(--green-line);
                                  background: var(--green-dim); }
@@ -502,7 +532,7 @@
 /* Balayage du poste actif : le document est interrogé. */
 .lp-slot__balai {
   position: absolute; top: 0; bottom: 0; width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(45,106,79,.10), transparent);
+  background: linear-gradient(90deg, transparent, rgba(30,39,97,.10), transparent);
   animation: lpBalai 2.4s var(--ease-in-out) infinite; pointer-events: none;
 }
 @keyframes lpBalai {
@@ -518,14 +548,14 @@
   position: absolute; left: 0; right: 0; top: 0; height: 72px; z-index: 4;
   display: flex; align-items: center; gap: 12px; padding: 0 16px;
   background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
-  color: #1A1A1A; border: 1px solid var(--line-hi); border-radius: 2px;
-  box-shadow: 0 12px 26px -10px rgba(26,26,26,.30), 0 2px 5px rgba(26,26,26,.06);
+  color: #1C2430; border: 1px solid var(--line-hi); border-radius: 2px;
+  box-shadow: 0 12px 26px -10px rgba(20,26,66,.30), 0 2px 5px rgba(20,26,66,.06);
   transform: translate3d(0, 0, 0); pointer-events: none;
   transition: transform .62s var(--ease-in-out), box-shadow .3s ease, rotate .62s var(--ease-in-out);
 }
 .lp-strip.is-moving {
   rotate: -1.1deg;
-  box-shadow: 0 22px 40px -12px rgba(26,26,26,.36), 0 3px 8px rgba(26,26,26,.10);
+  box-shadow: 0 22px 40px -12px rgba(20,26,66,.36), 0 3px 8px rgba(20,26,66,.10);
 }
 
 .lp-strip__id   { font-family: var(--f-data); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
@@ -570,7 +600,7 @@
 .lp-map__box {
   position: relative; overflow: hidden;
   border: 1px solid var(--line); border-radius: 3px; padding: 18px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(45,106,79,.05), transparent 68%), var(--ink-850);
+  background: radial-gradient(ellipse at 50% 45%, rgba(30,39,97,.05), transparent 68%), var(--ink-850);
 }
 
 .lp-carte { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
@@ -580,7 +610,7 @@
   position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1;
   transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: 0;
   background: conic-gradient(from 0deg,
-    rgba(45,106,79,.16) 0deg, rgba(45,106,79,.035) 30deg, transparent 70deg, transparent 360deg);
+    rgba(30,39,97,.16) 0deg, rgba(30,39,97,.035) 30deg, transparent 70deg, transparent 360deg);
   mask-image: radial-gradient(circle, #000 0%, #000 52%, transparent 72%);
   -webkit-mask-image: radial-gradient(circle, #000 0%, #000 52%, transparent 72%);
   animation: lpSweep 9s linear infinite;
@@ -675,7 +705,7 @@
 .lp-modale {
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center; padding: 24px;
-  background: rgba(26, 26, 26, .48);
+  background: rgba(20,26,66, .48);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   font-family: var(--f-body); color: var(--fg);
   animation: lpVoile .26s var(--ease-out) both;
@@ -687,7 +717,7 @@
   position: relative; width: 100%; max-height: calc(100vh - 48px);
   overflow-y: auto; padding: 34px 34px 38px;
   background: var(--ink-850); border: 1px solid var(--line); border-radius: 4px;
-  box-shadow: 0 40px 90px -30px rgba(26,26,26,.5);
+  box-shadow: 0 40px 90px -30px rgba(20,26,66,.5);
   animation: lpPanneau .34s var(--ease-out) both;
 }
 /* Jamais scale(0) : rien n'apparaît de nulle part. */
@@ -740,10 +770,15 @@
   position: relative; display: flex; height: 12px; margin-top: 20px;
   background: var(--paper-2); border-radius: 2px; overflow: hidden;
 }
-.lp-demo__jauge span {
-  background: var(--green); transition: width .55s var(--ease-out), background-color .3s ease;
+.lp-demo__jauge span,
+.lp-demo__jauge em {
+  position: absolute; inset: 0; transform-origin: left center;
+  transition: transform .55s var(--ease-out), background-color .3s ease;
 }
-.lp-demo__jauge em { background: var(--bordeaux); transition: width .55s var(--ease-out); }
+/* Part conforme : --a ∈ [0,1]. Dépassement : --b, ancré à droite. Mêmes
+   proportions que l'ancien partage en flex, sans toucher à `width`. */
+.lp-demo__jauge span { background: var(--ok); transform: scaleX(var(--a, 0)); }
+.lp-demo__jauge em   { background: var(--bordeaux); transform-origin: right center; transform: scaleX(var(--b, 0)); }
 .lp-demo__jauge[data-etat='bloque'] span { background: var(--bordeaux); }
 
 .lp-demo__pied {
@@ -760,7 +795,7 @@
   transition: color .3s ease, border-color .3s ease, background-color .3s ease;
 }
 .lp-demo__badge[data-etat='bloque'] {
-  color: var(--bordeaux); border-color: var(--bordeaux); background: rgba(139,26,26,.07);
+  color: var(--bordeaux); border-color: var(--bordeaux); background: rgba(179,38,30,.07);
 }
 .lp-demo__badge[data-etat='conforme'] {
   color: var(--green-deep); border-color: var(--green-line); background: var(--green-dim);
@@ -774,8 +809,9 @@
   background: var(--paper-3); border-radius: 2px; z-index: 0;
 }
 .lp-demo__fil span {
-  display: block; height: 100%; background: var(--green);
-  transition: width .5s var(--ease-out); border-radius: 2px;
+  display: block; height: 100%; background: var(--green); border-radius: 2px;
+  transform-origin: left center; transform: scaleX(var(--p, 0));
+  transition: transform .5s var(--ease-out);
 }
 .lp-demo__noeud {
   position: relative; z-index: 1; display: grid; justify-items: center; gap: 9px;
@@ -800,7 +836,7 @@
 
 .lp-demo__msg {
   margin-top: 22px; padding: 11px 14px; border-radius: 2px;
-  background: rgba(139,26,26,.07); border-left: 3px solid var(--bordeaux);
+  background: rgba(179,38,30,.07); border-left: 3px solid var(--bordeaux);
   font-size: 12.5px; line-height: 1.6; color: var(--bordeaux);
   opacity: 0; transform: translate3d(0, 6px, 0);
   transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
@@ -812,7 +848,7 @@
   margin-top: 20px; padding: 14px 15px; border-radius: 2px;
   background: var(--paper-2); border-left: 3px solid var(--green-deep);
   font-family: var(--f-data); font-size: 12px; line-height: 1.6;
-  color: #3E3A34; word-break: break-all;
+  color: #353F4D; word-break: break-all;
 }
 .lp-demo__versions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .lp-demo__version {
@@ -873,12 +909,12 @@
 }
 .lp-plate__img img {
   width: 100%; height: 100%; object-fit: cover; display: block;
-  transform: scale(1.04); filter: saturate(.85) contrast(1.03);
-  transition: transform .62s var(--ease-out), filter .4s ease;
+  transform: scale(1.04); filter: saturate(.9) contrast(1.03);
+  transition: transform .62s var(--ease-out);
 }
 .lp-plate__veil {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 46%, rgba(26,26,26,.42) 100%);
+  background: linear-gradient(180deg, transparent 46%, rgba(20,26,66,.42) 100%);
 }
 .lp-plate__role {
   position: absolute; top: 12px; left: 12px; padding: 4px 9px; border-radius: 2px;
@@ -897,7 +933,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .lp-plate:hover { border-color: var(--line-hi); transform: translateY(-4px); }
-  .lp-plate:hover .lp-plate__img img { transform: scale(1.12); filter: saturate(1) contrast(1.03); }
+  .lp-plate:hover .lp-plate__img img { transform: scale(1.12); }
   .lp-plate:hover .lp-plate__loupe   { opacity: 1; transform: scale(1); }
 }
 
@@ -983,7 +1019,7 @@
   transform: translate(-50%, 6px); transform-origin: bottom center;
   padding: 13px 15px; border-radius: 3px;
   background: var(--paper); border: 1px solid var(--line-hi);
-  box-shadow: 0 16px 34px -14px rgba(26,26,26,.4);
+  box-shadow: 0 16px 34px -14px rgba(20,26,66,.4);
   opacity: 0; pointer-events: none;
   transition: opacity .24s var(--ease-out), transform .24s var(--ease-out);
 }
@@ -1024,10 +1060,17 @@
 
 .lp-final {
   position: relative; overflow: hidden; border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(45,106,79,.07), transparent 70%),
+  background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(30,39,97,.07), transparent 70%),
               var(--ink-850);
 }
 .lp-foot { border-top: 1px solid var(--line); background: var(--ink-900); }
+
+/* Section sortie du champ : ses boucles infinies (radar, tracés, rail,
+   pulsations) sont figées. Attribut posé par un IntersectionObserver unique
+   dans LandingPage.tsx — rien ne tourne hors de la vue. */
+.lp-root [data-hors='1'] *,
+.lp-root [data-hors='1'] *::before,
+.lp-root [data-hors='1'] *::after { animation-play-state: paused !important; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    15 · ADAPTATION

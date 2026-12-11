@@ -15,7 +15,7 @@
 
 import { Injectable, Logger } from '@nestjs/common';
 import * as QRCode from 'qrcode';
-import { SnapshotService, empreinteCourte } from '@sigea/shared-integrity';
+import { SnapshotService, empreinteCourte } from '@pegase/shared-integrity';
 import { NumeroControleService } from './numero-controle.service';
 
 export interface CartoucheAuthenticite {
@@ -67,7 +67,7 @@ export class AuthenticiteService {
   ) {}
 
   private baseUrl(): string {
-    return (process.env.VERIFICATION_PUBLIC_URL ?? 'https://sigea.mindef.cm').replace(/\/+$/, '');
+    return (process.env.VERIFICATION_PUBLIC_URL ?? 'https://pegase.mindef.cm').replace(/\/+$/, '');
   }
 
   /**
@@ -137,7 +137,7 @@ export class AuthenticiteService {
       return {
         verdict: 'INCONNU',
         message:
-          "Aucune signature ne correspond à ce document. Il n'a pas été produit par SIGVEA, " +
+          "Aucune signature ne correspond à ce document. Il n'a pas été produit par PÉGASE, " +
           'ou son empreinte a été altérée.',
         numero_concordant: null,
       };

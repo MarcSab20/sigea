@@ -7,7 +7,7 @@ import {
 import { Type } from 'class-transformer';
 import {
   CategoriePassager, NatureLigne, Priorite, TypeMissionLogistique, AutoriteCentrale,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 const TELEPHONE = /^\+?[0-9][0-9\s.-]{7,19}$/;
 

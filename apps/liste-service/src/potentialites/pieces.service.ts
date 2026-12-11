@@ -25,12 +25,12 @@ import {
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, RoleUtilisateur, Rmia,
   Perimetre, perimetreEffectif, rolesEffectifs, rmiasCouvertes,
   ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import { DeposerPieceDto } from './dto/potentialite.dto';
 
 /** Racine de stockage. Monté en volume, jamais dans l'image. */

@@ -41,7 +41,7 @@ export class HttpOperateurAdapter implements OperateurSms {
   private readonly token     = process.env.SMS_OPERATEUR_TOKEN ?? '';
   private readonly enteteAuth = process.env.SMS_OPERATEUR_HEADER ?? 'Authorization';
   private readonly schema    = process.env.SMS_OPERATEUR_SCHEMA ?? 'Bearer';
-  private readonly expediteur = process.env.SMS_EXPEDITEUR ?? 'FAC-SIGEA';
+  private readonly expediteur = process.env.SMS_EXPEDITEUR ?? 'FAC-PEGASE';
 
   // Noms de champs, configurables : c'est précisément ce qui diffère d'une
   // passerelle à l'autre.

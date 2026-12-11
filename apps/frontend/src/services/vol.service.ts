@@ -1,7 +1,7 @@
 // apps/frontend/src/services/vol.service.ts
 
 import { api } from '@/lib/api';
-import type { StatutVol, TypeMission, Rmia } from '@sigea/shared-types';
+import type { StatutVol, TypeMission, Rmia } from '@pegase/shared-types';
 
 export interface PointItineraire {
   id: string;

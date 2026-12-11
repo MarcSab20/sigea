@@ -1,5 +1,5 @@
 -- ============================================================================
--- SIGEA — Déclencheurs de protection
+-- PÉGASE — Déclencheurs de protection
 --
 -- À APPENDRE à la fin de la migration initiale générée par Prisma.
 --
@@ -24,7 +24,7 @@
 -- probante. Un accès direct à la base — maintenance, correction manuelle en
 -- urgence — ne doit pas pouvoir l'altérer sans que cela se voie.
 
-CREATE OR REPLACE FUNCTION sigea_snapshot_immuable()
+CREATE OR REPLACE FUNCTION pegase_snapshot_immuable()
 RETURNS TRIGGER AS $$
 BEGIN
     RAISE EXCEPTION
@@ -36,7 +36,7 @@ $$ LANGUAGE plpgsql;
 -- Le DELETE direct est bloqué, mais la suppression EN CASCADE d'un manifeste
 -- ou d'une liste doit rester possible. `pg_trigger_depth() = 0` distingue les
 -- deux : une cascade s'exécute à une profondeur non nulle.
-CREATE OR REPLACE FUNCTION sigea_snapshot_no_delete()
+CREATE OR REPLACE FUNCTION pegase_snapshot_no_delete()
 RETURNS TRIGGER AS $$
 BEGIN
     IF pg_trigger_depth() = 0 THEN
@@ -51,12 +51,12 @@ $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS "ManifesteSnapshot_no_update" ON "ManifesteSnapshot";
 CREATE TRIGGER "ManifesteSnapshot_no_update"
     BEFORE UPDATE ON "ManifesteSnapshot"
-    FOR EACH ROW EXECUTE FUNCTION sigea_snapshot_immuable();
+    FOR EACH ROW EXECUTE FUNCTION pegase_snapshot_immuable();
 
 DROP TRIGGER IF EXISTS "ManifesteSnapshot_no_delete" ON "ManifesteSnapshot";
 CREATE TRIGGER "ManifesteSnapshot_no_delete"
     BEFORE DELETE ON "ManifesteSnapshot"
-    FOR EACH ROW EXECUTE FUNCTION sigea_snapshot_no_delete();
+    FOR EACH ROW EXECUTE FUNCTION pegase_snapshot_no_delete();
 
 -- NOUVEAU : la même protection sur les instantanés de LISTE.
 -- C'est désormais la liste qui circule et qui est signée quatre fois ; ses
@@ -64,12 +64,12 @@ CREATE TRIGGER "ManifesteSnapshot_no_delete"
 DROP TRIGGER IF EXISTS "ListeSnapshot_no_update" ON "ListeSnapshot";
 CREATE TRIGGER "ListeSnapshot_no_update"
     BEFORE UPDATE ON "ListeSnapshot"
-    FOR EACH ROW EXECUTE FUNCTION sigea_snapshot_immuable();
+    FOR EACH ROW EXECUTE FUNCTION pegase_snapshot_immuable();
 
 DROP TRIGGER IF EXISTS "ListeSnapshot_no_delete" ON "ListeSnapshot";
 CREATE TRIGGER "ListeSnapshot_no_delete"
     BEFORE DELETE ON "ListeSnapshot"
-    FOR EACH ROW EXECUTE FUNCTION sigea_snapshot_no_delete();
+    FOR EACH ROW EXECUTE FUNCTION pegase_snapshot_no_delete();
 
 -- ─── 2. Immuabilité du contenu visé d'un visa ───────────────────────────────
 --
@@ -81,7 +81,7 @@ CREATE TRIGGER "ListeSnapshot_no_delete"
 --
 -- Le commentaire reste modifiable : c'est une annotation, pas un élément probant.
 
-CREATE OR REPLACE FUNCTION sigea_visa_immuable()
+CREATE OR REPLACE FUNCTION pegase_visa_immuable()
 RETURNS TRIGGER AS $$
 BEGIN
   IF NEW."hash_contenu"     IS DISTINCT FROM OLD."hash_contenu"
@@ -104,7 +104,7 @@ $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS trg_visa_immuable ON "VisaListe";
 CREATE TRIGGER trg_visa_immuable
   BEFORE UPDATE ON "VisaListe"
-  FOR EACH ROW EXECUTE FUNCTION sigea_visa_immuable();
+  FOR EACH ROW EXECUTE FUNCTION pegase_visa_immuable();
 
 -- ─── 3. Cohérence escadron ⇄ base ⇄ rôle ────────────────────────────────────
 --
@@ -202,7 +202,7 @@ CREATE TRIGGER trg_utilisateur_coherence
 -- simplement ses listes invisibles de la région censée les traiter. Le défaut
 -- se découvrirait le jour d'un vol, pas à la saisie.
 --
--- Le découpage est figé ici comme il l'est dans @sigea/shared-types. Il n'a pas
+-- Le découpage est figé ici comme il l'est dans @pegase/shared-types. Il n'a pas
 -- à être configurable : c'est une donnée d'organisation, pas un paramètre.
 
 -- Suppression des diacritiques sans dépendre de l'extension `unaccent`, qui

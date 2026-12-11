@@ -18,11 +18,11 @@ import {
   Injectable, BadRequestException, ForbiddenException, NotFoundException, Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, Rmia, RoleUtilisateur, StatutPotentialite, Priorite,
   rolesEffectifs, rmiasCouvertes,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import {
   CreatePotentialiteDto, UpdatePotentialiteDto, FiltrePotentialiteDto,
 } from './dto/potentialite.dto';

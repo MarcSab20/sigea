@@ -17,8 +17,8 @@
 import {
   Injectable, BadRequestException, ConflictException, NotFoundException, Logger,
 } from '@nestjs/common';
-import { PrismaService } from '@sigea/shared-database';
-import { RoleUtilisateur, TypeMouvement, ROLES_AVEC_ESCADRON } from '@sigea/shared-types';
+import { PrismaService } from '@pegase/shared-database';
+import { RoleUtilisateur, TypeMouvement, ROLES_AVEC_ESCADRON } from '@pegase/shared-types';
 import { CreateInterimDto, RevoquerInterimDto, CreateMouvementDto } from './dto/interim.dto';
 
 @Injectable()

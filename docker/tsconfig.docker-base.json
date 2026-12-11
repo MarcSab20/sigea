@@ -21,31 +21,31 @@
     "ignoreDeprecations": "5.0",
     "baseUrl": ".",
     "paths": {
-      "@sigea/shared-types": [
+      "@pegase/shared-types": [
         "libs/shared-types/src/index.ts"
       ],
-      "@sigea/shared-auth": [
+      "@pegase/shared-auth": [
         "libs/shared-auth/src/index.ts"
       ],
-      "@sigea/shared-database": [
+      "@pegase/shared-database": [
         "libs/shared-database/src/index.ts"
       ],
-      "@sigea/shared-events": [
+      "@pegase/shared-events": [
         "libs/shared-events/src/index.ts"
       ],
-      "@sigea/shared-audit": [
+      "@pegase/shared-audit": [
         "libs/shared-audit/src/index.ts"
       ],
-      "@sigea/shared-crypto": [
+      "@pegase/shared-crypto": [
         "libs/shared-crypto/src/index.ts"
       ],
-      "@sigea/shared-messaging": [
+      "@pegase/shared-messaging": [
         "libs/shared-messaging/src/index.ts"
       ],
-      "@sigea/shared-openapi": [
+      "@pegase/shared-openapi": [
         "libs/shared-openapi/src/index.ts"
       ],
-      "@sigea/shared-integrity": [
+      "@pegase/shared-integrity": [
         "libs/shared-integrity/src/index.ts"
       ]
     }

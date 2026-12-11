@@ -1,15 +1,15 @@
 // libs/shared-messaging/src/event-routing.ts
 //
 // Exchange et clés de routage RabbitMQ. Les clés RÉUTILISENT les constantes de
-// @sigea/shared-events : source de vérité unique.
+// @pegase/shared-events : source de vérité unique.
 
-import { EVENTS, VOL_EVENTS, LISTE_EVENTS, CEMAA_EVENTS, ALERT_EVENTS } from '@sigea/shared-events';
+import { EVENTS, VOL_EVENTS, LISTE_EVENTS, CEMAA_EVENTS, ALERT_EVENTS } from '@pegase/shared-events';
 
-/** Exchange topic unique pour tous les évènements métier SIGEA. */
-export const SIGEA_EXCHANGE = 'sigea.events';
+/** Exchange topic unique pour tous les évènements métier PÉGASE. */
+export const PEGASE_EXCHANGE = 'pegase.events';
 
 /** File durable consommée par le notification-service. */
-export const NOTIFICATION_QUEUE = 'sigea.notifications';
+export const NOTIFICATION_QUEUE = 'pegase.notifications';
 
 /**
  * File durable consommée par la passerelle de messagerie opérateur.
@@ -18,7 +18,7 @@ export const NOTIFICATION_QUEUE = 'sigea.notifications';
  * facturé et parfois indisponible. Mélanger ces messages aux notifications
  * internes ferait prendre à celles-ci le retard d'un opérateur téléphonique.
  */
-export const MESSAGERIE_QUEUE = 'sigea.messagerie';
+export const MESSAGERIE_QUEUE = 'pegase.messagerie';
 
 export const ROUTING = {
   MANIFESTE_SUBMITTED:      EVENTS.MANIFESTE_SUBMITTED,

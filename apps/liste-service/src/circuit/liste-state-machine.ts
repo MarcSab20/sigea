@@ -31,10 +31,10 @@ import {
   ConflictException, Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
-import { ListeSnapshotService } from '@sigea/shared-integrity';
-import { EventPublisher } from '@sigea/shared-messaging';
-import { LISTE_EVENTS } from '@sigea/shared-events';
+import { PrismaService } from '@pegase/shared-database';
+import { ListeSnapshotService } from '@pegase/shared-integrity';
+import { EventPublisher } from '@pegase/shared-messaging';
+import { LISTE_EVENTS } from '@pegase/shared-events';
 import {
   JwtPayload, RoleUtilisateur, Rmia, EtapeListe, StatutListe, StatutManifeste,
   NatureLigne, MentionVisa, StatutConsigne, StatutMessage,
@@ -43,7 +43,7 @@ import {
   etapeListeSuivante, rangEtapeListe, estEtapeListeFinale,
   rolesEffectifs, delegationPourRole, rmiasCouvertes,
   titreSignataire, ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 export interface ViserDto {
   commentaire?: string;

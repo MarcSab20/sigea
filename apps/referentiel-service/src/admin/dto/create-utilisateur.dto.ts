@@ -1,7 +1,7 @@
 import {
   IsString, IsEnum, MinLength, MaxLength, Matches, IsOptional, IsEmail, IsUUID,
 } from 'class-validator';
-import { RoleUtilisateur } from '@sigea/shared-types';
+import { RoleUtilisateur } from '@pegase/shared-types';
 
 export class CreateUtilisateurDto {
   @IsString() @MinLength(2) nom!: string;

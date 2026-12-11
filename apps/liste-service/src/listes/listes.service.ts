@@ -24,7 +24,7 @@ import {
   ConflictException, Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '@sigea/shared-database';
+import { PrismaService } from '@pegase/shared-database';
 import {
   JwtPayload, RoleUtilisateur, Rmia, Priorite, NatureLigne, EtapeListe,
   StatutListe, StatutPotentialite, OrigineEnregistrement, AutoriteCentrale,
@@ -33,7 +33,7 @@ import {
   peutDiscriminer, voitListeAttente, estImposee,
   OccupationTroncon, DisponibiliteEmbarquement,
   ROLES_DELEGATAIRES_COMBASE,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 import {
   SelectionnerDto, CreateLigneDto, DiscriminerDto, ReordonnerDto,
   CreateFretDto, ImposerDto,

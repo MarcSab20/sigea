@@ -7,7 +7,7 @@
 // L'ancienne version listait les manifestes et proposait de les soumettre —
 // deux notions disparues avec l'ancien circuit.
 //
-// Ce qui attend quelqu'un dans SIGEA, c'est une liste à traiter : son étape
+// Ce qui attend quelqu'un dans PÉGASE, c'est une liste à traiter : son étape
 // courante correspond à son rôle. Le serveur le calcule déjà et renvoie un
 // drapeau `a_traiter` sur chaque liste, intérims compris. On l'affiche, plutôt
 // que de le recalculer ici — le client ne connaît pas les délégations.
@@ -24,7 +24,7 @@ import CameroonMap from '@/components/CameroonMap';
 import { listeService, type ListeResume } from '@/services/liste.service';
 import { volService, type Vol } from '@/services/vol.service';
 import { manifesteService, type ManifesteResume } from '@/services/manifeste.service';
-import { RoleUtilisateur, LIBELLE_RMIA, LIBELLE_ETAPE_LISTE } from '@sigea/shared-types';
+import { RoleUtilisateur, LIBELLE_RMIA, LIBELLE_ETAPE_LISTE } from '@pegase/shared-types';
 
 function Card(
   { children, style = {} }: { children: React.ReactNode; style?: React.CSSProperties },
@@ -132,8 +132,7 @@ export default function DashboardPage(): React.ReactElement {
     <div style={{ background: T.bg, minHeight: '100%' }}>
       <div style={{ marginBottom: 24 }}>
         <h1 style={{
-          fontSize: 22, fontWeight: 700, color: T.text,
-          fontFamily: T.display, letterSpacing: '0.05em',
+          fontSize: 21, fontWeight: 700, color: T.navy, fontFamily: T.display,
         }}>Tableau de bord</h1>
         <p style={{ fontSize: 13, color: T.textDim, marginTop: 4 }}>
           {rattachement} — {new Date().toLocaleDateString('fr-FR', {

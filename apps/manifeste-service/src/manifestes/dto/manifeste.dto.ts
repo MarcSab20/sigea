@@ -5,7 +5,7 @@ import {
   ArrayMinSize, ArrayMaxSize,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { FonctionEquipage } from '@sigea/shared-types';
+import { FonctionEquipage } from '@pegase/shared-types';
 
 /**
  * Motif de retrait.

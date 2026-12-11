@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AdminController } from './admin.controller';
 import { AdminService } from './admin.service';
-import { SharedDatabaseModule } from '@sigea/shared-database';
+import { SharedDatabaseModule } from '@pegase/shared-database';
 
 @Module({
   imports: [SharedDatabaseModule],

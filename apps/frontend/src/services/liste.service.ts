@@ -3,14 +3,14 @@
 // Appels HTTP du domaine « listes ». Aucune logique métier ici : les règles
 // (quota, séquencement, qui peut quoi) vivent côté serveur. Ce fichier ne fait
 // que typer les échanges — et ce typage est partagé avec le backend via
-// @sigea/shared-types, ce qui interdit qu'un écran propose un état que l'API
+// @pegase/shared-types, ce qui interdit qu'un écran propose un état que l'API
 // ne connaît pas.
 
 import { api } from '@/lib/api';
 import type {
   EtapeListe, StatutListe, NatureLigne, Priorite, Rmia,
   CategoriePassager, MentionVisa, StatutPotentialite,
-} from '@sigea/shared-types';
+} from '@pegase/shared-types';
 
 // ─── Types de transport ────────────────────────────────────────────────────
 

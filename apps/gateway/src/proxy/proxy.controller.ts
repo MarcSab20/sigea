@@ -6,7 +6,7 @@
 
 import { All, Controller, Req, Res, UseGuards } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { JwtAuthGuard } from '@sigea/shared-auth';
+import { JwtAuthGuard } from '@pegase/shared-auth';
 import { ProxyService } from './proxy.service';
 
 @Controller()
@@ -183,7 +183,7 @@ export class ProxyController {
   // ── VERIFICATION PUBLIQUE ────────────────────────────────────────────────
   //
   // SANS JwtAuthGuard, délibérément : point de scan du QR imprimé sur le
-  // manifeste, utilisé par un contrôleur au sol sans compte SIGEA. Le
+  // manifeste, utilisé par un contrôleur au sol sans compte PÉGASE. Le
   // pdf-service n'y renvoie qu'un verdict d'authenticité, jamais le contenu.
   @All('verification/*path')
   verification(@Req() req: Request, @Res() res: Response): Promise<void> {

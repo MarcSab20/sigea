@@ -29,7 +29,7 @@ import { useParams, Link } from 'react-router-dom';
 import {
   Loader2, Users, UserPlus, FileText, Send, Undo2, AlertTriangle, MessageSquare,
 } from 'lucide-react';
-import { EtapeListe, NatureLigne, Priorite, RoleUtilisateur } from '@sigea/shared-types';
+import { EtapeListe, NatureLigne, Priorite, RoleUtilisateur } from '@pegase/shared-types';
 import { useAuthStore } from '@/stores/auth.store';
 import {
   useListe, useAvancement, useTroncons, useDiscriminer, useReordonner,

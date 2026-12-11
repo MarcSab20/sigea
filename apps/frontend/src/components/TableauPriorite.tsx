@@ -22,7 +22,7 @@
 
 import React from 'react';
 import { ChevronUp, ChevronDown, ChevronsUp, UserMinus, ArrowDownToLine } from 'lucide-react';
-import { NatureLigne, Priorite } from '@sigea/shared-types';
+import { NatureLigne, Priorite } from '@pegase/shared-types';
 import type { LigneListe } from '@/services/liste.service';
 
 interface Props {
